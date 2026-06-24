@@ -1,23 +1,20 @@
-version: "3.8"
-
 services:
   midfusion:
     image: midfusion:latest
-    userns_mode: host
     build:
       context: ..
       dockerfile: ./Dockerfile
     stdin_open: true
     tty: true
-    network_mode: host
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
     environment:
-      NVIDIA_DRIVER_CAPABILITIES: compute,utility,graphics
-      DISPLAY: $DISPLAY
+      # host.docker.internal resolves to the Windows host inside Docker Desktop
+      DISPLAY: "host.docker.internal:0.0"
     volumes:
+      # Repo root mounted at /volume (working directory inside container)
       - ../:/volume
-      - /tmp/.X11-unix:/tmp/.X11-unix
-      - /home/bxu/data/datasets:/data
+      # Local data folder mounted at /data — put the dataset here
+      - C:\Users\Eshan\Downloads\mid_fusion_data:/data
     working_dir: /volume
     command: /bin/bash
-
-

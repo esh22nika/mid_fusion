@@ -785,7 +785,7 @@ bool Kfusion::segment(float4 k, uint frame, std::string segFolder,
     cv::Mat GT_label = cv::imread(GT_mask_files_[frame], CV_16SC1);
 
     cv::Mat GT_mask = (GT_label == 0);
-    cv::cvtColor(GT_mask, GT_mask, CV_BGR2GRAY);
+    cv::cvtColor(GT_mask, GT_mask, cv::COLOR_BGR2GRAY);
     //    GT_mask = (GT_mask == 7);
 //    cv::Mat GT_label = cv::imread(GT_label_files_[frame]);
     if ((GT_mask.cols != static_cast<int>(computationSize.x)) ||
@@ -798,7 +798,7 @@ bool Kfusion::segment(float4 k, uint frame, std::string segFolder,
     GT_segmentation.pair_instance_seg_.insert(std::make_pair(1, one_instance));
 
     cv::Mat GT_mask1 = (GT_label == 2);
-    cv::cvtColor(GT_mask1, GT_mask1, CV_BGR2GRAY);
+    cv::cvtColor(GT_mask1, GT_mask1, cv::COLOR_BGR2GRAY);
 
 
 //    GT_mask = (GT_mask == 7);
@@ -1556,17 +1556,28 @@ void Kfusion::split_labels(SegmentationResult& segmentationResult,
 //  renderIntensityKernel(out, I_l[0], outputSize, segmentationResult.class_mask, segmentationResult.class_id, colors);
 //}
 
+void writePlyMesh(const std::string& filename, const std::vector<Triangle>& mesh) {
+    std::ofstream f(filename);
+    f << "ply\nformat ascii 1.0\n";
+    f << "element vertex " << mesh.size() * 3 << "\n";
+    f << "property float x\nproperty float y\nproperty float z\n";
+    f << "element face " << mesh.size() << "\n";
+    f << "property list uchar int vertex_index\n";
+    f << "end_header\n";
+    for(const auto& t : mesh) {
+        f << t.vertexes[0].x << " " << t.vertexes[0].y << " " << t.vertexes[0].z << "\n";
+        f << t.vertexes[1].x << " " << t.vertexes[1].y << " " << t.vertexes[1].z << "\n";
+        f << t.vertexes[2].x << " " << t.vertexes[2].y << " " << t.vertexes[2].z << "\n";
+    }
+    for(size_t i = 0; i < mesh.size(); ++i) {
+        f << "3 " << i*3 << " " << i*3+1 << " " << i*3+2 << "\n";
+    }
+}
+
 //use objectlist_ instead: dump all volumes
 void Kfusion::dump_mesh(const std::string filename){
 
   auto inside = [](const Volume<FieldType>::compute_type& val) {
-    // meshing::status code;
-    // if(val.y == 0.f) 
-    //   code = meshing::status::UNKNOWN;
-    // else 
-    //   code = val.x < 0.f ? meshing::status::INSIDE : meshing::status::OUTSIDE;
-    // return code;
-    // std::cerr << val.x << " ";
     return val.x < 0.f;
   };
 
@@ -1574,17 +1585,37 @@ void Kfusion::dump_mesh(const std::string filename){
     return val.x;
   };
 
+  int ret = system(("mkdir -p " + filename).c_str());
+  (void)ret;
+
   for(const auto& obj : objectlist_){
     std::vector<Triangle> mesh;
     algorithms::marching_cube(obj->volume_._map_index, select, inside,
                               mesh);
     const int obj_id = obj->instance_label_;
-    const std::string obj_vol_name = filename+"_"+std::to_string(obj_id) +
-        ".vtk";
-    std::cout<<obj_vol_name<<std::endl;
-    writeVtkMesh(obj_vol_name.c_str(), mesh);
-  }
+    // We now export the background (obj_0) as well for full scene visualization
+    
+    // Dump PLY
+    const std::string obj_vol_name = filename+"/obj_"+std::to_string(obj_id) + ".ply";
+    std::cout<<"Exporting: "<<obj_vol_name<<std::endl;
+    writePlyMesh(obj_vol_name, mesh);
 
+    // Dump Meta
+    const std::string meta_name = filename+"/obj_"+std::to_string(obj_id) + "_meta.txt";
+    std::ofstream mf(meta_name);
+    mf << "class_id " << obj->class_id_ << "\n";
+    
+    // Convert to Eigen to print 4x4 easily
+    Eigen::Matrix4f pose;
+    for(int i=0; i<4; i++) {
+        pose(i, 0) = obj->volume_pose_.data[i].x;
+        pose(i, 1) = obj->volume_pose_.data[i].y;
+        pose(i, 2) = obj->volume_pose_.data[i].z;
+        pose(i, 3) = obj->volume_pose_.data[i].w;
+    }
+    mf << "pose\n" << pose << "\n";
+    mf.close();
+  }
 }
 
 

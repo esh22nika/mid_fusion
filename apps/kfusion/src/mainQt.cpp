@@ -178,12 +178,11 @@ int main(int argc, char ** argv) {
   }
   // ==========     DUMP VOLUME      =========
 
-  if (config.dump_volume_file != "") {
-    double start = tock();
-    kfusion->dump_mesh(config.dump_volume_file);
-    double end = tock();
-    Stats.sample("meshing", end - start, PerfStats::TIME);
-  }
+  double start = tock();
+  kfusion->dump_mesh("/data/midfusion_output");
+  double end = tock();
+  Stats.sample("meshing", end - start, PerfStats::TIME);
+
 
   //if (config.log_file != "") {
   //	std::ofstream logStream(config.log_file.c_str());

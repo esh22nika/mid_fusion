@@ -31,6 +31,8 @@ RUN echo "Installing build apt packages..." \
     libeigen3-dev \
     libopencv-dev \
     qtbase5-dev \
+    libqt5opengl5-dev \
+    qt5-default \
     gcc \
     g++ \
     build-essential \

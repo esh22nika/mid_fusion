@@ -12,7 +12,7 @@ if(CMAKE_BUILD_TYPE STREQUAL "Debug")
   add_definitions(-DDEBUG=1)
 else(CMAKE_BUILD_TYPE STREQUAL "Debug")
   set(CMAKE_C_FLAGS "${CMAKE_C_FLAGS} -g -O1  ")
-  set(CMAKE_CXX_FLAGS "${CMAKE_CXX_FLAGS} -g -O1")
+  set(CMAKE_CXX_FLAGS "${CMAKE_CXX_FLAGS} -g -O1 -Wno-deprecated-copy")
 endif(CMAKE_BUILD_TYPE STREQUAL "Debug")
 
 # add_compile_options(-std=c++11 -Wall -Wno-unknown-pragmas -Wextra -Werror -Wno-error=deprecated-declarations -Wno-error=array-bounds)
@@ -137,13 +137,7 @@ find_package(Qt5Gui)
 find_package(Qt5OpenGL)
 find_package(Qt5PrintSupport)
 
-find_package(OpenCV 3.0)
-if(NOT OpenCV_FOUND)
-   find_package(OpenCV 2.4.3)
-   if(NOT OpenCV_FOUND)
-      message(FATAL_ERROR "OpenCV > 2.4.3 not found.")
-   endif()
-endif()
+find_package(OpenCV REQUIRED)
 
 find_package (Eigen3 REQUIRED NO_MODULE)
 
@@ -175,7 +169,7 @@ ENDIF(STATS)
 # ----------------- CPP VERSION ----------------- 
 
 add_library(${appname}-cpp  src/cpp/kfusion.cpp)
-target_compile_options(${appname}-cpp PRIVATE -Wall -Wextra -Werror -Wno-unknown-pragmas)
+target_compile_options(${appname}-cpp PRIVATE -Wall -Wextra -Werror -Wno-unknown-pragmas -Wno-error=deprecated-copy)
 target_link_libraries(${appname}-cpp   ${common_libraries} cnpy)
 add_version(${appname} cpp "" "")
 
@@ -184,10 +178,11 @@ add_version(${appname} cpp "" "")
 if(OPENMP_FOUND)
   add_library(${appname}-openmp  src/cpp/kfusion.cpp)
   # target_compile_options(${appname}-openmp PRIVATE ${OpenMP_CXX_FLAGS} -std=c++11 -Wall -Wextra  -Wno-unknown-pragmas -qopt-report=2 -qopt-report-file=./icc_report.txt -qopt-report-phase=vec)
-  target_compile_options(${appname}-openmp PRIVATE ${OpenMP_CXX_FLAGS} -Wall -Wextra -Werror -Wno-unknown-pragmas)
+  target_compile_options(${appname}-openmp PRIVATE ${OpenMP_CXX_FLAGS} -Wall -Wextra -Werror -Wno-unknown-pragmas -Wno-error=deprecated-copy)
   target_link_libraries(${appname}-openmp   ${common_libraries} cnpy)
   add_version(${appname} openmp ${OpenMP_CXX_FLAGS} ${OpenMP_CXX_FLAGS})
-endif()
+
+endif(OPENMP_FOUND)
 
 #  ----------------- thirdparty ----------------- 
 

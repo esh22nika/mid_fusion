@@ -1,0 +1,227 @@
+27/06/2026 05:35:20 passing arg to libvncserver: -rfbport
+27/06/2026 05:35:20 passing arg to libvncserver: 5999
+###############################################################
+#@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@#
+#@                                                           @#
+#@  **  WARNING  **  WARNING  **  WARNING  **  WARNING  **   @#
+#@                                                           @#
+#@        YOU ARE RUNNING X11VNC WITHOUT A PASSWORD!!        @#
+#@                                                           @#
+#@  This means anyone with network access to this computer   @#
+#@  may be able to view and control your desktop.            @#
+#@                                                           @#
+#@ >>> If you did not mean to do this Press CTRL-C now!! <<< @#
+#@                                                           @#
+#@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@#
+#@                                                           @#
+#@  You can create an x11vnc password file by running:       @#
+#@                                                           @#
+#@       x11vnc -storepasswd password /path/to/passfile      @#
+#@  or   x11vnc -storepasswd /path/to/passfile               @#
+#@  or   x11vnc -storepasswd                                 @#
+#@                                                           @#
+#@  (the last one will use ~/.vnc/passwd)                    @#
+#@                                                           @#
+#@  and then starting x11vnc via:                            @#
+#@                                                           @#
+#@      x11vnc -rfbauth /path/to/passfile                    @#
+#@                                                           @#
+#@  an existing ~/.vnc/passwd file from another VNC          @#
+#@  application will work fine too.                          @#
+#@                                                           @#
+#@  You can also use the -passwdfile or -passwd options.     @#
+#@  (note -passwd is unsafe if local users are not trusted)  @#
+#@                                                           @#
+#@  Make sure any -rfbauth and -passwdfile password files    @#
+#@  cannot be read by untrusted users.                       @#
+#@                                                           @#
+#@  Use x11vnc -usepw to automatically use your              @#
+#@  ~/.vnc/passwd or ~/.vnc/passwdfile password files.       @#
+#@  (and prompt you to create ~/.vnc/passwd if neither       @#
+#@  file exists.)  Under -usepw, x11vnc will exit if it      @#
+#@  cannot find a password to use.                           @#
+#@                                                           @#
+#@                                                           @#
+#@  Even with a password, the subsequent VNC traffic is      @#
+#@  sent in the clear.  Consider tunnelling via ssh(1):      @#
+#@                                                           @#
+#@    http://www.karlrunge.com/x11vnc/#tunnelling            @#
+#@                                                           @#
+#@  Or using the x11vnc SSL options: -ssl and -stunnel       @#
+#@                                                           @#
+#@  Please Read the documentation for more info about        @#
+#@  passwords, security, and encryption.                     @#
+#@                                                           @#
+#@    http://www.karlrunge.com/x11vnc/faq.html#faq-passwd    @#
+#@                                                           @#
+#@  To disable this warning use the -nopw option, or put     @#
+#@  'nopw' on a line in your ~/.x11vncrc file.               @#
+#@                                                           @#
+#@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@#
+###############################################################
+27/06/2026 05:35:21 x11vnc version: 0.9.16 lastmod: 2019-01-05  pid: 3227
+27/06/2026 05:35:21 Using X display :99
+27/06/2026 05:35:21 rootwin: 0x50e reswin: 0x200001 dpy: 0x7878bbb0
+27/06/2026 05:35:21 
+27/06/2026 05:35:21 ------------------ USEFUL INFORMATION ------------------
+27/06/2026 05:35:21 X DAMAGE available on display, using it for polling hints.
+27/06/2026 05:35:21   To disable this behavior use: '-noxdamage'
+27/06/2026 05:35:21 
+27/06/2026 05:35:21   Most compositing window managers like 'compiz' or 'beryl'
+27/06/2026 05:35:21   cause X DAMAGE to fail, and so you may not see any screen
+27/06/2026 05:35:21   updates via VNC.  Either disable 'compiz' (recommended) or
+27/06/2026 05:35:21   supply the x11vnc '-noxdamage' command line option.
+27/06/2026 05:35:21 
+27/06/2026 05:35:21 Wireframing: -wireframe mode is in effect for window moves.
+27/06/2026 05:35:21   If this yields undesired behavior (poor response, painting
+27/06/2026 05:35:21   errors, etc) it may be disabled:
+27/06/2026 05:35:21    - use '-nowf' to disable wireframing completely.
+27/06/2026 05:35:21    - use '-nowcr' to disable the Copy Rectangle after the
+27/06/2026 05:35:21      moved window is released in the new position.
+27/06/2026 05:35:21   Also see the -help entry for tuning parameters.
+27/06/2026 05:35:21   You can press 3 Alt_L's (Left "Alt" key) in a row to 
+27/06/2026 05:35:21   repaint the screen, also see the -fixscreen option for
+27/06/2026 05:35:21   periodic repaints.
+27/06/2026 05:35:21 
+27/06/2026 05:35:21 XFIXES available on display, resetting cursor mode
+27/06/2026 05:35:21   to: '-cursor most'.
+27/06/2026 05:35:21   to disable this behavior use: '-cursor arrow'
+27/06/2026 05:35:21   or '-noxfixes'.
+27/06/2026 05:35:21 using XFIXES for cursor drawing.
+27/06/2026 05:35:21 GrabServer control via XTEST.
+27/06/2026 05:35:21 
+27/06/2026 05:35:21 Scroll Detection: -scrollcopyrect mode is in effect to
+27/06/2026 05:35:21   use RECORD extension to try to detect scrolling windows
+27/06/2026 05:35:21   (induced by either user keystroke or mouse input).
+27/06/2026 05:35:21   If this yields undesired behavior (poor response, painting
+27/06/2026 05:35:21   errors, etc) it may be disabled via: '-noscr'
+27/06/2026 05:35:21   Also see the -help entry for tuning parameters.
+27/06/2026 05:35:21   You can press 3 Alt_L's (Left "Alt" key) in a row to 
+27/06/2026 05:35:21   repaint the screen, also see the -fixscreen option for
+27/06/2026 05:35:21   periodic repaints.
+27/06/2026 05:35:21 
+27/06/2026 05:35:21 XKEYBOARD: number of keysyms per keycode 7 is greater
+27/06/2026 05:35:21   than 4 and 51 keysyms are mapped above 4.
+27/06/2026 05:35:21   Automatically switching to -xkb mode.
+27/06/2026 05:35:21   If this makes the key mapping worse you can
+27/06/2026 05:35:21   disable it with the "-noxkb" option.
+27/06/2026 05:35:21   Also, remember "-remap DEAD" for accenting characters.
+27/06/2026 05:35:21 
+27/06/2026 05:35:21 X FBPM extension not supported.
+Xlib:  extension "DPMS" missing on display ":99".
+27/06/2026 05:35:21 X display is not capable of DPMS.
+27/06/2026 05:35:21 --------------------------------------------------------
+27/06/2026 05:35:21 
+27/06/2026 05:35:21 Default visual ID: 0x21
+27/06/2026 05:35:21 Read initial data from X display into framebuffer.
+27/06/2026 05:35:21 initialize_screen: fb_depth/fb_bpp/fb_Bpl 24/32/6400
+27/06/2026 05:35:21 
+27/06/2026 05:35:21 X display :99 is 32bpp depth=24 true color
+27/06/2026 05:35:21 
+27/06/2026 05:35:21 Listening for VNC connections on TCP port 5999
+27/06/2026 05:35:21 Listening for VNC connections on TCP6 port 5900
+27/06/2026 05:35:21 Listening also on IPv6 port 5999 (socket 10)
+27/06/2026 05:35:21 
+27/06/2026 05:35:21 Xinerama is present and active (e.g. multi-head).
+27/06/2026 05:35:21 Xinerama: number of sub-screens: 1
+27/06/2026 05:35:21 Xinerama: no blackouts needed (only one sub-screen)
+27/06/2026 05:35:21 
+27/06/2026 05:35:21 fb read rate: 726 MB/sec
+27/06/2026 05:35:21 fast read: reset -wait  ms to: 10
+27/06/2026 05:35:21 fast read: reset -defer ms to: 10
+27/06/2026 05:35:21 The X server says there are 10 mouse buttons.
+27/06/2026 05:35:21 screen setup finished.
+27/06/2026 05:35:21 
+27/06/2026 05:35:21 WARNING: You are running x11vnc WITHOUT a password.  See
+27/06/2026 05:35:21 WARNING: the warning message printed above for more info.
+27/06/2026 05:35:21 
+
+The VNC desktop is:      05e49c1f1336:99
+PORT=5999
+
+******************************************************************************
+Have you tried the x11vnc '-ncache' VNC client-side pixel caching feature yet?
+
+The scheme stores pixel data offscreen on the VNC viewer side for faster
+retrieval.  It should work with any VNC viewer.  Try it by running:
+
+    x11vnc -ncache 10 ...
+
+One can also add -ncache_cr for smooth 'copyrect' window motion.
+More info: http://www.karlrunge.com/x11vnc/faq.html#faq-client-caching
+
+27/06/2026 05:39:45 Got connection from client 127.0.0.1
+27/06/2026 05:39:45   other clients:
+27/06/2026 05:39:45 Normal socket connection
+27/06/2026 05:39:45 Disabled X server key autorepeat.
+27/06/2026 05:39:45   to force back on run: 'xset r on' (3 times)
+27/06/2026 05:39:45 incr accepted_client=1 for 127.0.0.1:54104  sock=11
+27/06/2026 05:39:45 Client Protocol Version 3.8
+27/06/2026 05:39:45 Protocol version sent 3.8, using 3.8
+27/06/2026 05:39:45 rfbProcessClientSecurityType: executing handler for type 1
+27/06/2026 05:39:45 rfbProcessClientSecurityType: returning securityResult for client rfb version >= 3.8
+27/06/2026 05:39:45 copy_tiles: allocating first_line at size 51
+27/06/2026 05:39:45 Pixel format for client 127.0.0.1:
+27/06/2026 05:39:45   32 bpp, depth 24, little endian
+27/06/2026 05:39:45   true colour: max r 255 g 255 b 255, shift r 16 g 8 b 0
+27/06/2026 05:39:45 no translation needed
+27/06/2026 05:39:45 rfbProcessClientNormalMessage: ignoring unsupported encoding type tightPng
+27/06/2026 05:39:45 Using image quality level 6 for client 127.0.0.1
+27/06/2026 05:39:45 Using JPEG subsampling 0, Q79 for client 127.0.0.1
+27/06/2026 05:39:45 Using compression level 2 for client 127.0.0.1
+27/06/2026 05:39:45 Enabling NewFBSize protocol extension for client 127.0.0.1
+27/06/2026 05:39:45 Enabling LastRect protocol extension for client 127.0.0.1
+27/06/2026 05:39:45 rfbProcessClientNormalMessage: ignoring unsupported encoding type Enc(0xFFFFFEFE)
+27/06/2026 05:39:45 rfbProcessClientNormalMessage: ignoring unsupported encoding type Enc(0xFFFFFECC)
+27/06/2026 05:39:45 rfbProcessClientNormalMessage: ignoring unsupported encoding type Enc(0xFFFFFEC8)
+27/06/2026 05:39:45 rfbProcessClientNormalMessage: ignoring unsupported encoding type Enc(0xFFFFFEC7)
+27/06/2026 05:39:45 Enabling full-color cursor updates for client 127.0.0.1
+27/06/2026 05:39:45 Using tight encoding for client 127.0.0.1
+27/06/2026 05:39:49 client_set_net: 127.0.0.1  0.0008
+27/06/2026 05:39:49 created   xdamage object: 0x200036
+27/06/2026 05:39:55 created selwin: 0x200037
+27/06/2026 05:39:55 called initialize_xfixes()
+27/06/2026 05:40:01 client_count: 0
+27/06/2026 05:40:01 Restored X server key autorepeat to: 1
+27/06/2026 05:40:01 Client 127.0.0.1 gone
+27/06/2026 05:40:01 Statistics             events    Transmit/ RawEquiv ( saved)
+27/06/2026 05:40:01  ServerCutText       :      1 |         8/        8 (  0.0%)
+27/06/2026 05:40:01  FramebufferUpdate   :     13 |         0/        0 (  0.0%)
+27/06/2026 05:40:01  LastRect            :      1 |        12/       12 (  0.0%)
+27/06/2026 05:40:01  tight               :     52 |     23879/  7697272 ( 99.7%)
+27/06/2026 05:40:01  RichCursor          :      3 |      3444/     3444 (  0.0%)
+27/06/2026 05:40:01  TOTALS              :     70 |     27343/  7700736 ( 99.6%)
+27/06/2026 05:40:01 Statistics             events    Received/ RawEquiv ( saved)
+27/06/2026 05:40:01  FramebufferUpdate   :     14 |       140/      140 (  0.0%)
+27/06/2026 05:40:01  SetEncodings        :      1 |        68/       68 (  0.0%)
+27/06/2026 05:40:01  SetPixelFormat      :      1 |        20/       20 (  0.0%)
+27/06/2026 05:40:01  TOTALS              :     16 |       228/      228 (  0.0%)
+27/06/2026 05:40:01 destroyed xdamage object: 0x200036
+27/06/2026 05:48:15 Got connection from client 127.0.0.1
+27/06/2026 05:48:15   other clients:
+27/06/2026 05:48:15 Normal socket connection
+27/06/2026 05:48:15 Disabled X server key autorepeat.
+27/06/2026 05:48:15   to force back on run: 'xset r on' (3 times)
+27/06/2026 05:48:15 incr accepted_client=2 for 127.0.0.1:48648  sock=11
+27/06/2026 05:48:15 Client Protocol Version 3.8
+27/06/2026 05:48:15 Protocol version sent 3.8, using 3.8
+27/06/2026 05:48:15 rfbProcessClientSecurityType: executing handler for type 1
+27/06/2026 05:48:15 rfbProcessClientSecurityType: returning securityResult for client rfb version >= 3.8
+27/06/2026 05:48:16 Pixel format for client 127.0.0.1:
+27/06/2026 05:48:16   32 bpp, depth 24, little endian
+27/06/2026 05:48:16   true colour: max r 255 g 255 b 255, shift r 16 g 8 b 0
+27/06/2026 05:48:16 no translation needed
+27/06/2026 05:48:16 rfbProcessClientNormalMessage: ignoring unsupported encoding type tightPng
+27/06/2026 05:48:16 Using image quality level 6 for client 127.0.0.1
+27/06/2026 05:48:16 Using JPEG subsampling 0, Q79 for client 127.0.0.1
+27/06/2026 05:48:16 Using compression level 2 for client 127.0.0.1
+27/06/2026 05:48:16 Enabling NewFBSize protocol extension for client 127.0.0.1
+27/06/2026 05:48:16 Enabling LastRect protocol extension for client 127.0.0.1
+27/06/2026 05:48:16 rfbProcessClientNormalMessage: ignoring unsupported encoding type Enc(0xFFFFFEFE)
+27/06/2026 05:48:16 rfbProcessClientNormalMessage: ignoring unsupported encoding type Enc(0xFFFFFECC)
+27/06/2026 05:48:16 rfbProcessClientNormalMessage: ignoring unsupported encoding type Enc(0xFFFFFEC8)
+27/06/2026 05:48:16 rfbProcessClientNormalMessage: ignoring unsupported encoding type Enc(0xFFFFFEC7)
+27/06/2026 05:48:16 Enabling full-color cursor updates for client 127.0.0.1
+27/06/2026 05:48:16 Using tight encoding for client 127.0.0.1
+27/06/2026 05:48:20 client_set_net: 127.0.0.1  0.0002
+27/06/2026 05:48:20 created   xdamage object: 0x200038

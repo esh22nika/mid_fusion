@@ -11,6 +11,8 @@ services:
     environment:
       # host.docker.internal resolves to the Windows host inside Docker Desktop
       DISPLAY: "host.docker.internal:0.0"
+    ports:
+      - "6080:6080"
     volumes:
       # Repo root mounted at /volume (working directory inside container)
       - ../:/volume

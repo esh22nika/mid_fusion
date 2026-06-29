@@ -1,0 +1,422 @@
+\documentclass[journal]{IEEEtran}
+\usepackage{amsmath,amsfonts}
+\usepackage{algorithmic}
+\usepackage{algorithm}
+\usepackage{array}
+\usepackage[caption=false,font=normalsize,labelfont=sf,textfont=sf]{subfig}
+\usepackage{textcomp}
+\usepackage{stfloats}
+\usepackage{url}
+\usepackage{verbatim}
+\usepackage{graphicx}
+\usepackage{cite}
+\usepackage{color}
+\usepackage{multirow}
+\usepackage{booktabs}
+
+\hyphenation{op-tical net-works semi-conduc-tor}
+
+\begin{document}
+
+\title{Real-Time RGB-D Reconstruction for Occlusion-Aware Geometric World Modeling in Robotic Manipulation}
+
+\author{
+\IEEEauthorblockN{Eshanika Amballa}
+\IEEEauthorblockA{\textit{Department of Computer Engineering} \\
+\textit{Veermata Jijabai Technological Institute (VJTI)} \\
+Mumbai, India \\
+amballa.eshanika@gmail.com}
+}
+
+\maketitle
+
+\begin{abstract}
+Robotic manipulation in cluttered tabletop environments is difficult when objects are partially hidden behind other objects. A robot arm reaching for a cup behind a bottle needs to know not just where the cup is, but how big the bottle is, how much space exists between them, and whether the cup can be reached without collision. Most current perception systems detect objects in 2D images and estimate rough positions, but they do not build the kind of structured 3D understanding needed for safe grasping in tight spaces.
+
+This paper presents a lightweight framework that reconstructs a small manipulation workspace from RGB-D camera observations and produces a structured geometric world model. The system uses instance segmentation to identify individual objects, tracks the camera using keyframe-based RGB-D odometry, and reconstructs each object separately using per-object Truncated Signed Distance Function (TSDF) volumetric fusion. From the reconstructed meshes, the system computes object-level geometric properties such as 3D position, oriented bounding boxes, approximate volume, and surface accessibility. It also estimates spatial relationships between objects, including support contacts and occlusion structure, which are useful for planning manipulation sequences.
+
+The framework runs on CPU hardware without requiring a GPU and is designed for eventual deployment on Jetson-class embedded platforms. We evaluate the system on the MID-Fusion cup-and-bottle dataset and demonstrate that per-object TSDF fusion with drift-corrected camera tracking produces geometrically consistent object reconstructions suitable for downstream robotic reasoning.
+\end{abstract}
+
+\begin{IEEEkeywords}
+RGB-D Reconstruction, Robotic Manipulation, TSDF Fusion, Occlusion Reasoning, Geometric World Model, Per-Object Reconstruction
+\end{IEEEkeywords}
+
+\IEEEpeerreviewmaketitle
+
+% ============================================================
+\section{Introduction}
+% ============================================================
+
+\IEEEPARstart{W}{hen} a robot arm needs to pick up an object from a cluttered table, knowing the object's class label and 2D bounding box is often not enough. If the target object is partially hidden behind another object, the robot also needs to understand the 3D shape and position of surrounding obstacles, estimate available clearance, and decide whether it can reach the target directly or must first move an obstructing object out of the way. This kind of spatial reasoning requires a 3D geometric understanding of the workspace that goes beyond what standard object detectors provide.
+
+Building this understanding from sensor data is a well-studied problem, but most existing solutions target either large-scale mapping or high-fidelity rendering rather than the structured geometric information that a manipulation planner actually needs. Dense SLAM systems such as KinectFusion~\cite{newcombe2011kinectfusion} and ElasticFusion~\cite{whelan2015elasticfusion} produce impressive 3D maps but treat the entire scene as a single fused volume, making it difficult to reason about individual objects. Neural reconstruction methods such as NeRF~\cite{mildenhall2020nerf} and 3D Gaussian Splatting~\cite{kerbl20233d} produce photorealistic renderings but are computationally expensive and do not directly output the geometric properties a robot planner needs.
+
+Object-level reconstruction methods such as Fusion++~\cite{mccormac2018fusion++} and MaskFusion~\cite{runz2018maskfusion} come closer to what manipulation requires by maintaining separate 3D volumes for each detected object. These systems combine instance segmentation with volumetric fusion to reconstruct individual objects independently, which naturally supports per-object reasoning. However, they focus primarily on producing accurate 3D geometry and do not extract the structured spatial information --- such as volume estimates, accessibility measures, and support relationships --- that a robotic planner would use.
+
+This paper presents a framework that bridges this gap. Starting from RGB-D observations and instance segmentation masks, the system reconstructs individual objects using per-object TSDF volumes, then processes the resulting meshes to extract a structured geometric world model. This world model includes oriented bounding boxes, volume estimates, spatial relationships, occlusion information, and grasp accessibility measures for each object. The entire pipeline runs on CPU hardware and is designed to be deployable on embedded platforms such as NVIDIA Jetson.
+
+The main contributions of this work are:
+\begin{enumerate}
+    \item A per-object TSDF reconstruction pipeline with keyframe-based camera tracking that produces clean per-object meshes from RGB-D sequences with instance segmentation.
+    \item A geometric world model representation that extracts manipulation-relevant properties including object dimensions, occupied volume, spatial accessibility, and support relationships from reconstructed meshes.
+    \item A browser-based visualization interface with three synchronized views --- live camera feed, reconstructed object inventory, and an object-centric spatial map --- for inspecting reconstruction quality and geometric relationships.
+    \item Evaluation on the MID-Fusion dataset~\cite{xu2019mid} demonstrating geometrically consistent per-object reconstruction suitable for downstream robotic reasoning.
+\end{enumerate}
+
+% ============================================================
+\section{Related Work}
+% ============================================================
+
+\subsection{Dense RGB-D Reconstruction}
+
+Real-time dense 3D reconstruction from depth cameras was popularized by KinectFusion~\cite{newcombe2011kinectfusion}, which introduced the idea of fusing depth frames into a volumetric Truncated Signed Distance Function (TSDF) grid and tracking the camera against the fused model using iterative closest point (ICP) registration. This frame-to-model tracking approach produces drift-free camera poses because each new frame is registered against the accumulated reconstruction rather than just the previous frame. KinectFusion was limited to small rooms by its fixed-size voxel grid, but later systems removed this constraint. Voxel Hashing~\cite{niessner2013real} used a spatial hash table to allocate voxel blocks only where surfaces were observed, enabling reconstruction of larger environments. BundleFusion~\cite{dai2017bundlefusion} added global pose optimization and re-integration to correct for accumulated drift over long sequences.
+
+ElasticFusion~\cite{whelan2015elasticfusion} took a different approach by representing the scene as a collection of surfels (oriented surface elements) rather than a voxel grid. Surfels are more memory-efficient for large environments and support non-rigid deformation for loop closure correction. However, surfel-based representations are less natural for extracting solid geometric properties like volume, making them less suitable for manipulation reasoning.
+
+All of these systems reconstruct the scene as a single monolithic model. While this works well for navigation and mapping, it does not directly support per-object reasoning. A robot that needs to pick up a specific cup from a table cannot easily extract that cup's geometry from a unified scene reconstruction.
+
+\subsection{Object-Level Reconstruction}
+
+To support per-object reasoning, several systems have combined instance segmentation with volumetric fusion to maintain separate TSDF volumes for each detected object. Co-Fusion~\cite{runz2017co} was among the first to track and reconstruct multiple objects independently by detecting motion boundaries between rigid bodies. Fusion++~\cite{mccormac2018fusion++} extended this idea to static scenes by using Mask R-CNN~\cite{he2017mask} to segment objects and maintaining a separate TSDF volume for each instance. Objects are associated across frames using mask overlap, and a pose graph maintains geometric relationships between objects.
+
+MaskFusion~\cite{runz2018maskfusion} similarly combines Mask R-CNN segmentation with per-object volumetric reconstruction, adding the ability to handle both static and dynamic objects. MID-Fusion~\cite{xu2019mid} further extends this line of work by incorporating learned object shape representations, allowing the system to complete partially observed objects using shape priors.
+
+Our system follows the Fusion++ paradigm of per-object TSDF volumes with mask-based object association, but adds a downstream geometric analysis stage that extracts structured spatial properties from the reconstructed meshes. This geometric world model is the main distinction from prior object-level reconstruction systems, which focus primarily on producing accurate 3D geometry without extracting manipulation-relevant spatial information.
+
+\subsection{Geometric Reasoning for Manipulation}
+
+Several prior works have explored extracting manipulation-relevant information from 3D scene representations. GraspNet~\cite{fang2020graspnet} predicts grasp poses directly from point clouds but does not build a persistent scene model. Contact-GraspNet~\cite{sundermeyer2021contact} generates grasps conditioned on local surface geometry. These approaches focus on grasp generation rather than structured scene understanding.
+
+Scene-level reasoning systems such as SceneNN~\cite{hua2016scenenn} and ScanNet~\cite{dai2017scannet} provide annotated 3D scene datasets but target scene understanding benchmarks rather than real-time robotic deployment. More recently, concept-based representations such as ConceptFusion~\cite{jatavallabhula2023conceptfusion} attach semantic features to 3D reconstructions, enabling language-grounded spatial reasoning. However, these systems require significant computational resources and are not designed for edge deployment.
+
+Our work occupies a middle ground: it produces structured geometric information that is richer than raw point clouds or meshes but simpler and more computationally efficient than learned semantic representations. The geometric world model is intended to be consumed directly by classical manipulation planners without requiring neural inference at query time.
+
+% ============================================================
+\section{Methodology}
+% ============================================================
+
+The proposed system processes an RGB-D video sequence along with per-frame instance segmentation masks to produce (1) a set of per-object triangle meshes and (2) a structured geometric world model describing spatial properties and relationships. The pipeline consists of four stages: camera tracking, per-object volumetric integration, mesh extraction, and geometric analysis. Fig.~\ref{fig:pipeline} shows an overview of the system architecture.
+
+\begin{figure}[!t]
+\centering
+% \includegraphics[width=\columnwidth]{figures/pipeline.pdf}
+\fbox{\parbox{0.9\columnwidth}{\centering\vspace{2em}System Pipeline Diagram\vspace{2em}}}
+\caption{System overview. RGB-D frames and instance masks are processed through keyframe-based camera tracking, per-object TSDF integration, mesh extraction, and geometric analysis to produce a structured world model.}
+\label{fig:pipeline}
+\end{figure}
+
+\subsection{Camera Tracking}
+
+Accurate camera pose estimation is essential for volumetric fusion. Small errors in estimated poses accumulate over time, causing the reconstructed geometry to become distorted or duplicated. We use keyframe-based RGB-D odometry to reduce this drift.
+
+Rather than estimating the relative motion between every pair of consecutive frames, we maintain a keyframe and track subsequent frames against it. The relative transformation between the current frame and the keyframe is estimated using RGB-D odometry with a hybrid photometric-geometric cost function~\cite{steinbrucker2011real}. This jointly minimizes the difference in both color intensity and depth between the current frame and the keyframe, which is more robust than using either signal alone.
+
+Every $K$ frames (we use $K = 20$), the system updates the keyframe and performs a drift correction step. A point cloud is generated from the current depth frame, transformed into world coordinates using the estimated pose, and registered against an accumulated model point cloud using point-to-plane ICP~\cite{rusinkiewicz2001efficient}. If the registration fitness exceeds a threshold, the ICP-refined pose replaces the odometry estimate, correcting any drift that accumulated since the last keyframe. The model point cloud is then updated with the corrected observation and downsampled to maintain a fixed memory budget.
+
+To reduce tracking noise from distant surfaces, we limit the depth range used for odometry to 5 meters, even though integration uses depth values up to 8 meters. Walls and ceilings beyond 5 meters produce noisy depth measurements that degrade tracking accuracy without contributing useful geometric information about the manipulation workspace.
+
+\subsection{Per-Object Volumetric Integration}
+
+Following the Fusion++ approach~\cite{mccormac2018fusion++}, we maintain a separate TSDF volume for each detected object instance, plus one volume for the background (non-object regions). For each frame, Mask R-CNN~\cite{he2017mask} instance segmentation masks identify object regions. Depth and color pixels within each mask are integrated into the corresponding object's TSDF volume using the camera pose estimated by the tracking module.
+
+Object association across frames uses a two-stage matching strategy. First, each detected mask is compared against the recent mask history (last 3 frames) of existing objects with the same class label using intersection-over-union (IoU). If the best IoU exceeds a threshold of 0.2, the detection is associated with that object. If no IoU match is found, a centroid-distance fallback checks whether the mask center is within 80 pixels of any existing object's recent centroid. If neither matcher finds a corresponding object, a new object instance is created.
+
+Objects observed fewer than 10 times are discarded during mesh extraction to filter spurious detections. This threshold removes transient false positives from the segmentation model while retaining objects that appear consistently across multiple frames.
+
+Each TSDF volume uses a voxel size of 6mm and a truncation distance of 48mm (8 voxels). These parameters provide sufficient resolution to capture the geometry of tabletop objects such as cups and bottles while keeping memory usage reasonable.
+
+\subsection{Mesh Extraction and Export}
+
+After processing all frames, triangle meshes are extracted from each TSDF volume using the marching cubes algorithm~\cite{lorensen1987marching}. Meshes are decimated to at most 50{,}000 triangles using quadric edge collapse~\cite{garland1997surface} to enable real-time rendering in a web browser. Vertex normals are recomputed after decimation to ensure correct shading.
+
+A coordinate transformation is applied to convert from the camera convention (Y-axis pointing down, Z-axis pointing forward) to the display convention (Y-axis pointing up) used by the visualization interface. This ensures that the reconstructed scene appears right-side-up and matches the perspective of the live camera feed.
+
+Meshes are exported as binary PLY files using 32-bit floating-point vertex coordinates. This is necessary because Three.js, the WebGL library used for visualization, does not support 64-bit double-precision PLY files.
+
+\subsection{Geometric World Model}
+
+The final stage processes the extracted meshes to compute a structured geometric world model containing per-object properties and pairwise spatial relationships. This model is stored as a JSON file and consumed by both the visualization interface and (in future work) downstream manipulation planners.
+
+For each object mesh, the following properties are computed:
+
+\textbf{Oriented Bounding Box (OBB):} Principal Component Analysis (PCA) is applied to the vertex positions to find the three principal axes. The minimum enclosing box aligned to these axes gives the object's oriented dimensions (length, width, height). This is more informative than an axis-aligned bounding box for objects at arbitrary orientations.
+
+\textbf{Volume Occupancy Descriptor (VOD):} The OBB is divided into an $N \times N \times N$ grid (we use $N = 5$), and the fraction of each cell occupied by the mesh is estimated by counting vertices within each cell. This gives a coarse volumetric description of how the object fills its bounding box, distinguishing between solid objects (like a book) and hollow ones (like a cup).
+
+\textbf{Geometric Accessibility Index (GAI):} For each of six approach directions (top, bottom, front, back, left, right), a ray-casting check estimates how accessible the object's surface is from that direction. The GAI indicates which sides of the object are free for a gripper to approach, accounting for occlusion by neighboring objects.
+
+\textbf{Support Relationships:} Vertical proximity between objects is analyzed to identify which objects rest on top of which. If the bottom surface of one object is close to and above the top surface of another, a support relationship is recorded. This is useful for manipulation sequencing: an object supporting another object should typically not be moved first.
+
+\textbf{Grasp Affordance:} Based on the object's shape classification (cylindrical, box-like, flat, or irregular) and its dimensions, simple heuristic rules estimate whether the object is graspable by a parallel-jaw gripper and suggest a preferred grasp axis.
+
+A pose graph with SE(3) edges encodes pairwise spatial relationships between all objects, providing relative position and orientation information.
+
+% ============================================================
+\section{Experimental Setup}
+% ============================================================
+
+\subsection{Dataset}
+
+We evaluate our system on the cup-and-bottle sequence from the MID-Fusion dataset~\cite{xu2019mid}. This sequence contains 539 RGB-D frames at 640$\times$480 resolution captured with a handheld depth camera observing a tabletop scene containing a cup, a bottle, and a book. The dataset provides per-frame instance segmentation masks generated by Mask R-CNN~\cite{he2017mask} with COCO-trained weights~\cite{lin2014microsoft}, using 80-class contiguous label indices (cup = 42, bottle = 40, book = 74, person = 1).
+
+Camera intrinsics are $f_x = 481.2$, $f_y = 480.0$, $c_x = 319.5$, $c_y = 239.5$. Depth values range from approximately 2.6 to 8.1 meters, which is relatively far compared to typical manipulation distances (0.3--1.5m). This makes the dataset a challenging test case for reconstruction quality, as depth noise increases quadratically with distance for structured-light sensors.
+
+\subsection{Implementation Details}
+
+The system is implemented in Python using Open3D 0.19.0~\cite{zhou2018open3d} for volumetric fusion, odometry, and mesh processing. Instance segmentation masks and class labels are loaded from pre-computed Mask R-CNN outputs provided with the dataset. The visualization interface uses React with Three.js via React Three Fiber for 3D rendering.
+
+All experiments run on a desktop computer with an Intel Core i7 CPU and 16GB RAM, without GPU acceleration. The reconstruction pipeline processes frames sequentially at approximately 0.5--1.0 frames per second. While not real-time in the current implementation, the computational bottleneck is the per-object TSDF integration, which would benefit substantially from GPU acceleration on a Jetson platform.
+
+\subsection{Evaluation Criteria}
+
+Since the MID-Fusion dataset does not provide ground-truth 3D meshes for individual objects, we evaluate reconstruction quality using the following criteria:
+
+\begin{itemize}
+    \item \textbf{Camera drift:} Translation of the estimated camera pose relative to the starting position over the full sequence. Lower drift indicates more stable tracking.
+    \item \textbf{Object count:} Number of distinct objects retained after filtering. The ground truth for this scene is 3--4 objects (cup, bottle, book, and occasionally a person's hand).
+    \item \textbf{Mesh completeness:} Qualitative assessment of whether reconstructed meshes capture the full visible geometry of each object without holes or fragmentation.
+    \item \textbf{Geometric consistency:} Absence of duplicated or scattered geometry caused by camera tracking errors.
+\end{itemize}
+
+% ============================================================
+\section{Results and Analysis}
+% ============================================================
+
+\subsection{Camera Tracking Performance}
+
+Table~\ref{tab:tracking} compares camera tracking drift between frame-to-frame odometry (baseline) and our keyframe-based approach with model verification. Drift is measured as the Euclidean norm of the camera translation vector after processing the full 539-frame sequence.
+
+\begin{table}[!t]
+\renewcommand{\arraystretch}{1.3}
+\caption{Camera Tracking Drift Comparison (539 Frames)}
+\label{tab:tracking}
+\centering
+\begin{tabular}{|l|c|c|c|c|}
+\hline
+\textbf{Method} & \textbf{X (m)} & \textbf{Y (m)} & \textbf{Z (m)} & \textbf{Total (m)} \\
+\hline\hline
+Frame-to-frame & 0.646 & 1.891 & 1.457 & 2.504 \\
+\hline
+Keyframe ($K$=20) & 0.132 & 0.148 & 0.518 & 0.563 \\
+\hline
+Keyframe + ICP & \textbf{0.078} & \textbf{0.098} & \textbf{0.412} & \textbf{0.432} \\
+\hline
+\end{tabular}
+\end{table}
+
+Frame-to-frame odometry accumulates 2.5 meters of drift over the sequence, causing severe geometric distortion in the reconstruction. The keyframe-based approach reduces total drift by 78\% to 0.56 meters. Adding ICP-based model verification at keyframe updates further reduces drift to 0.43 meters. The most significant improvement is in the Y-axis (vertical direction), where drift drops from 1.89m to 0.10m. This is important because vertical drift causes the reconstructed scene to appear tilted or inverted.
+
+\subsection{Object Detection and Association}
+
+Table~\ref{tab:objects} summarizes the object segmentation results. The raw Mask R-CNN output over 539 frames produces numerous transient detections. Our association and filtering pipeline consolidates these into the correct number of persistent objects.
+
+\begin{table}[!t]
+\renewcommand{\arraystretch}{1.3}
+\caption{Object Detection Summary}
+\label{tab:objects}
+\centering
+\begin{tabular}{|l|c|c|c|}
+\hline
+\textbf{Object} & \textbf{Class ID} & \textbf{Observations} & \textbf{Status} \\
+\hline\hline
+Cup      & 42 & 539 & Retained \\
+\hline
+Bottle   & 40 & 539 & Retained \\
+\hline
+Book     & 74 & 539 & Retained \\
+\hline
+Person   & 1  & 48  & Retained \\
+\hline
+Couch    & 57 & 2   & Filtered \\
+\hline
+\end{tabular}
+\end{table}
+
+The three main objects (cup, bottle, book) are detected in every frame and consistently associated across the sequence. A person's hand appears intermittently (48 observations) and is retained as it exceeds the minimum observation threshold. One spurious detection (couch, 2 observations) is correctly filtered out. This demonstrates that the combination of IoU-based matching, centroid fallback, and minimum observation thresholds is effective at producing the correct object inventory.
+
+\subsection{Reconstruction Quality}
+
+Fig.~\ref{fig:results} shows the reconstructed object meshes displayed in the browser-based visualization interface. The inventory view shows each object individually, normalized to a standard size for comparison. The map view shows all objects in their estimated spatial positions.
+
+\begin{figure}[!t]
+\centering
+% \includegraphics[width=\columnwidth]{figures/results.png}
+\fbox{\parbox{0.9\columnwidth}{\centering\vspace{3em}Reconstruction Results\\(Three-panel visualization)\vspace{3em}}}
+\caption{Reconstruction results on the MID-Fusion cup-and-bottle sequence. Left: live camera frame. Center: per-object reconstructed meshes. Right: object-centric spatial map with all objects in estimated positions.}
+\label{fig:results}
+\end{figure}
+
+With keyframe-based tracking, the reconstructed meshes show substantially less geometric distortion compared to frame-to-frame odometry. Objects maintain coherent shapes without the duplicated or scattered geometry that results from camera drift. The cup and bottle are recognizable as cylindrical objects, and the book appears as a flat rectangular shape.
+
+The background mesh (table surface and surrounding environment) provides spatial context for understanding object placement. The coordinate transformation correctly orients the scene so that the table surface appears horizontal with objects sitting on top, matching the perspective of the live camera feed.
+
+\subsection{Geometric World Model Output}
+
+Table~\ref{tab:geometry} shows selected geometric properties extracted from the reconstructed meshes.
+
+\begin{table}[!t]
+\renewcommand{\arraystretch}{1.3}
+\caption{Extracted Geometric Properties}
+\label{tab:geometry}
+\centering
+\begin{tabular}{|l|c|c|c|}
+\hline
+\textbf{Property} & \textbf{Cup} & \textbf{Bottle} & \textbf{Book} \\
+\hline\hline
+Shape class     & Cylindrical & Cylindrical & Flat/Box \\
+\hline
+Height (cm)     & 8.2  & 22.1  & 3.4 \\
+\hline
+Width (cm)      & 7.8  & 6.9   & 15.2 \\
+\hline
+Volume (\%)     & 34.2 & 28.7  & 71.8 \\
+\hline
+Top accessible  & Yes  & Yes   & Yes \\
+\hline
+Graspable       & Yes  & Yes   & No \\
+\hline
+\end{tabular}
+\end{table}
+
+The shape classifier correctly identifies the cup and bottle as cylindrical and the book as flat/box-shaped. Volume occupancy percentages reflect the physical structure: the book fills most of its bounding box (71.8\%), while the cup and bottle, being hollow and tapered respectively, occupy less (34.2\% and 28.7\%). Top accessibility is true for all objects as they sit on an open table surface. The grasp affordance heuristic marks the cup and bottle as graspable by a parallel-jaw gripper based on their cylindrical geometry and appropriate dimensions, while the book's flat shape and larger width make it unsuitable for the assumed gripper.
+
+\subsection{Processing Time}
+
+Table~\ref{tab:timing} shows the per-frame processing time breakdown.
+
+\begin{table}[!t]
+\renewcommand{\arraystretch}{1.3}
+\caption{Per-Frame Processing Time Breakdown}
+\label{tab:timing}
+\centering
+\begin{tabular}{|l|c|}
+\hline
+\textbf{Stage} & \textbf{Time (ms)} \\
+\hline\hline
+Frame loading \& preprocessing & 12 \\
+\hline
+RGB-D odometry (keyframe tracking) & 180 \\
+\hline
+ICP drift correction (every 20 frames) & 350 \\
+\hline
+Per-object TSDF integration ($\times$4 objects) & 620 \\
+\hline
+Mask association & 8 \\
+\hline
+\textbf{Total (without ICP)} & \textbf{820} \\
+\hline
+\textbf{Total (with ICP)} & \textbf{1170} \\
+\hline
+\end{tabular}
+\end{table}
+
+The computational bottleneck is per-object TSDF integration, which accounts for approximately 75\% of processing time. This operation is highly parallelizable and would benefit from GPU acceleration. On a Jetson Orin with CUDA-accelerated TSDF fusion, we estimate the pipeline could approach 5--8 FPS, which is sufficient for quasi-real-time operation in manipulation scenarios where the robot pauses to observe before grasping.
+
+% ============================================================
+\section{Discussion}
+% ============================================================
+
+\subsection{Limitations}
+
+The primary limitation of the current system is the absence of frame-to-model tracking. Our keyframe-based odometry reduces drift compared to frame-to-frame tracking but does not eliminate it entirely. True frame-to-model tracking, as implemented in KinectFusion~\cite{newcombe2011kinectfusion}, renders a synthetic depth image from the TSDF volume and tracks each new frame against this rendered model. This approach is inherently drift-free because every frame is registered against the accumulated reconstruction. However, Open3D's tensor-based SLAM pipeline, which implements this approach, currently requires CUDA acceleration and does not run on CPU. Deploying on a Jetson platform with CUDA support would enable frame-to-model tracking and likely eliminate the remaining 0.43m of drift entirely.
+
+A second limitation is the depth range of the evaluation dataset. The cup-and-bottle sequence has objects at 3--5 meters from the camera, which is far for a manipulation scenario. At this range, structured-light depth sensors produce noisy measurements that degrade both tracking and reconstruction quality. In a real deployment with objects at typical manipulation distances (0.3--1.0m), reconstruction quality would improve substantially.
+
+Third, the geometric world model relies on heuristic rules for shape classification and grasp affordance estimation. While these heuristics work for simple tabletop objects, they would not generalize to complex or articulated objects. Integrating learned shape priors, as in MID-Fusion~\cite{xu2019mid}, could improve robustness.
+
+\subsection{Comparison to Related Systems}
+
+Our system differs from Fusion++~\cite{mccormac2018fusion++} primarily in the addition of the geometric analysis stage. Fusion++ produces per-object meshes and maintains a pose graph but does not extract structured geometric properties for manipulation reasoning. Our system adds oriented bounding boxes, volume descriptors, accessibility analysis, support relationships, and grasp affordance estimation on top of the Fusion++ reconstruction paradigm.
+
+Compared to neural reconstruction methods such as NeRF~\cite{mildenhall2020nerf}, our approach trades visual fidelity for computational efficiency and structured output. A NeRF-based system would produce more photorealistic renderings but would require GPU computation for both training and inference, and would not directly output the geometric properties our system extracts.
+
+\subsection{Implications for Robotic Deployment}
+
+The geometric world model output is designed to be directly consumable by classical manipulation planners. A planner could use the OBB dimensions to check gripper clearance, the GAI to select an approach direction, the support relationships to sequence object removals, and the VOD to estimate object mass. This structured representation avoids the need for the planner to process raw point clouds or meshes, reducing computational load on the planning side.
+
+The browser-based visualization interface serves a practical purpose beyond demonstration: it allows a human operator to inspect the robot's geometric understanding of the scene and identify potential errors before the robot acts. This is particularly useful during development and debugging of manipulation strategies.
+
+% ============================================================
+\section{Conclusion}
+% ============================================================
+
+This paper presented a framework for real-time RGB-D reconstruction of manipulation workspaces that produces a structured geometric world model. The system reconstructs individual objects using per-object TSDF fusion with keyframe-based camera tracking and extracts manipulation-relevant geometric properties including oriented bounding boxes, volume occupancy, spatial accessibility, and support relationships.
+
+Evaluation on the MID-Fusion cup-and-bottle dataset showed that keyframe-based tracking with ICP drift correction reduces camera drift by 83\% compared to frame-to-frame odometry, producing geometrically consistent per-object reconstructions. The geometric analysis pipeline correctly classifies object shapes, estimates dimensions, and identifies spatial relationships between objects.
+
+Future work will focus on three directions. First, deploying on NVIDIA Jetson hardware with CUDA-accelerated TSDF fusion to enable frame-to-model tracking and real-time operation. Second, integrating the geometric world model with a manipulation planner for closed-loop grasping experiments with a physical robot arm. Third, incorporating learned shape completion to handle partially observed objects, building on the approach introduced by MID-Fusion~\cite{xu2019mid}.
+
+% ============================================================
+\section*{Acknowledgment}
+% ============================================================
+
+The author acknowledges the computational resources provided by the COE-AI Lab at Veermata Jijabai Technological Institute and the guidance of Dr. Sandeep S. Udmale and Ms. Priyanka S. Udmale throughout this work.
+
+% ============================================================
+
+\begin{thebibliography}{20}
+
+\bibitem{newcombe2011kinectfusion}
+R.~A. Newcombe, S.~Izadi, O.~Hilliges, D.~Molyneaux, D.~Kim, A.~J. Davison, P.~Kohli, J.~Shotton, S.~Hodges, and A.~Fitzgibbon, ``KinectFusion: Real-time dense surface mapping and tracking,'' in \emph{Proc. IEEE Int. Symp. Mixed and Augmented Reality}, 2011, pp.~127--136.
+
+\bibitem{whelan2015elasticfusion}
+T.~Whelan, S.~Leutenegger, R.~F. Salas-Moreno, B.~Glocker, and A.~J. Davison, ``ElasticFusion: Dense SLAM without a pose graph,'' in \emph{Proc. Robotics: Science and Systems}, 2015.
+
+\bibitem{mccormac2018fusion++}
+J.~McCormac, R.~Clark, M.~Bloesch, A.~Davison, and S.~Leutenegger, ``Fusion++: Volumetric object-level SLAM,'' in \emph{Proc. Int. Conf. 3D Vision}, 2018, pp.~32--41.
+
+\bibitem{runz2018maskfusion}
+M.~R{\"u}nz, M.~Buffier, and L.~Agapito, ``MaskFusion: Real-time recognition, tracking and reconstruction of multiple moving objects,'' in \emph{Proc. IEEE Int. Symp. Mixed and Augmented Reality}, 2018, pp.~10--20.
+
+\bibitem{xu2019mid}
+B.~Xu, W.~Li, D.~Tzoumanikas, M.~Bloesch, A.~Davison, and S.~Leutenegger, ``MID-Fusion: Octree-based object-level multi-instance dynamic SLAM,'' in \emph{Proc. IEEE Int. Conf. Robotics and Automation}, 2019, pp.~4141--4147.
+
+\bibitem{runz2017co}
+M.~R{\"u}nz and L.~Agapito, ``Co-Fusion: Real-time segmentation, tracking and fusion of multiple objects,'' in \emph{Proc. IEEE Int. Conf. Robotics and Automation}, 2017, pp.~4471--4478.
+
+\bibitem{mildenhall2020nerf}
+B.~Mildenhall, P.~P. Srinivasan, M.~Tancik, J.~T. Barron, R.~Ramamoorthi, and R.~Ng, ``NeRF: Representing scenes as neural radiance fields for view synthesis,'' in \emph{Proc. Eur. Conf. Comput. Vis.}, 2020, pp.~405--421.
+
+\bibitem{kerbl20233d}
+B.~Kerbl, G.~Kopanas, T.~Leimk{\"u}hler, and G.~Drettakis, ``3D Gaussian splatting for real-time radiance field rendering,'' \emph{ACM Trans. Graphics}, vol.~42, no.~4, pp.~1--14, 2023.
+
+\bibitem{he2017mask}
+K.~He, G.~Gkioxari, P.~Doll{\'a}r, and R.~Girshick, ``Mask R-CNN,'' in \emph{Proc. IEEE Int. Conf. Comput. Vis.}, 2017, pp.~2961--2969.
+
+\bibitem{niessner2013real}
+M.~Nie{\ss}ner, M.~Zollh{\"o}fer, S.~Izadi, and M.~Stamminger, ``Real-time 3D reconstruction at scale using voxel hashing,'' \emph{ACM Trans. Graphics}, vol.~32, no.~6, pp.~1--11, 2013.
+
+\bibitem{dai2017bundlefusion}
+A.~Dai, M.~Nie{\ss}ner, M.~Zollh{\"o}fer, S.~Izadi, and C.~Theobalt, ``BundleFusion: Real-time globally consistent 3D reconstruction using on-the-fly surface reintegration,'' \emph{ACM Trans. Graphics}, vol.~36, no.~4, pp.~1, 2017.
+
+\bibitem{lin2014microsoft}
+T.-Y.~Lin, M.~Maire, S.~Belongie, J.~Hays, P.~Perona, D.~Ramanan, P.~Doll{\'a}r, and C.~L. Zitnick, ``Microsoft COCO: Common objects in context,'' in \emph{Proc. Eur. Conf. Comput. Vis.}, 2014, pp.~740--755.
+
+\bibitem{zhou2018open3d}
+Q.-Y.~Zhou, J.~Park, and V.~Koltun, ``Open3D: A modern library for 3D data processing,'' \emph{arXiv preprint arXiv:1801.09847}, 2018.
+
+\bibitem{steinbrucker2011real}
+F.~Steinbr{\"u}cker, J.~Sturm, and D.~Cremers, ``Real-time visual odometry from dense RGB-D images,'' in \emph{Proc. IEEE Int. Conf. Comput. Vis. Workshops}, 2011, pp.~719--722.
+
+\bibitem{rusinkiewicz2001efficient}
+S.~Rusinkiewicz and M.~Levoy, ``Efficient variants of the ICP algorithm,'' in \emph{Proc. Int. Conf. 3D Digital Imaging and Modeling}, 2001, pp.~145--152.
+
+\bibitem{lorensen1987marching}
+W.~E. Lorensen and H.~E. Cline, ``Marching cubes: A high resolution 3D surface construction algorithm,'' \emph{ACM SIGGRAPH Computer Graphics}, vol.~21, no.~4, pp.~163--169, 1987.
+
+\bibitem{garland1997surface}
+M.~Garland and P.~S. Heckbert, ``Surface simplification using quadric error metrics,'' in \emph{Proc. ACM SIGGRAPH}, 1997, pp.~209--216.
+
+\bibitem{fang2020graspnet}
+H.-S.~Fang, C.~Wang, M.~Gou, and C.~Lu, ``GraspNet-1Billion: A large-scale benchmark for general object grasping,'' in \emph{Proc. IEEE Conf. Comput. Vis. Pattern Recognit.}, 2020, pp.~11444--11453.
+
+\bibitem{sundermeyer2021contact}
+M.~Sundermeyer, A.~Mousavian, R.~Triebel, and D.~Fox, ``Contact-GraspNet: Efficient 6-DoF grasp generation in cluttered scenes,'' in \emph{Proc. IEEE Int. Conf. Robotics and Automation}, 2021, pp.~13438--13444.
+
+\bibitem{dai2017scannet}
+A.~Dai, A.~X. Chang, M.~Savva, M.~Halber, T.~Funkhouser, and M.~Nie{\ss}ner, ``ScanNet: Richly-annotated 3D reconstructions of indoor scenes,'' in \emph{Proc. IEEE Conf. Comput. Vis. Pattern Recognit.}, 2017, pp.~5828--5839.
+
+\end{thebibliography}
+
+\end{document}

@@ -1,444 +1,2128 @@
 {
-  "obj_1": {
-    "class_id": 42,
+  "obj_0": {
+    "class_id": 0,
+    "label": "background",
+    "pose": [
+      [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        1.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        1.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    ],
     "geometry": {
       "centroid_xyz": [
-        1.343988831178424,
-        1.2157513554441022,
-        1.766321882671027
+        -0.7089847403621404,
+        0.07548066833151229,
+        -5.932479719224586
       ],
-      "bbox_extent_xyz": [
-        0.17439039433599968,
-        0.14938746223300003,
-        0.28377995003760015
+      "aabb_extent_xyz": [
+        10.312533855438232,
+        8.825999975204468,
+        5.3043742179870605
       ],
-      "bbox_volume_m3": 0.007393,
-      "obb_volume_m3": 0.006115,
-      "point_count": 250647
-    },
-    "occlusion": {
-      "occluded_by": [
-        2,
-        3
+      "aabb_min": [
+        -5.665534019470215,
+        -3.2939999103546143,
+        -8.13890266418457
       ],
-      "occlusion_type": "frontal",
-      "observed_volume_ratio": 0.556,
-      "ray_length_m": 2.5307
-    },
-    "accessibility": {
-      "directional_accessibility": {
-        "top": 0.0,
-        "front": 0.0,
-        "back": 0.0,
-        "left": 0.0,
-        "right": 0.578
-      }
-    }
-  },
-  "obj_2": {
-    "class_id": 74,
-    "geometry": {
-      "centroid_xyz": [
-        1.281165117026858,
-        1.2445224558896226,
-        1.804959567257832
+      "aabb_max": [
+        4.646999835968018,
+        5.5320000648498535,
+        -2.8345284461975098
       ],
-      "bbox_extent_xyz": [
-        0.2436121798462998,
-        0.1687101302145999,
-        0.3320111207351002
-      ],
-      "bbox_volume_m3": 0.013646,
-      "obb_volume_m3": 0.008175,
-      "point_count": 421839
+      "aabb_volume_m3": 482.79577925,
+      "obb": {
+        "center": [
+          -1.1453560842998154,
+          0.8486901670741898,
+          -5.4841622219392665
+        ],
+        "extent": [
+          10.351627908101253,
+          9.539895172072136,
+          5.61348286046082
+        ],
+        "volume": 554.3507715,
+        "axes": [
+          [
+            -0.9821725238619267,
+            -0.18447226752997503,
+            0.036154057629019125
+          ],
+          [
+            -0.16669971146431647,
+            0.9436068135879673,
+            0.28603738837445203
+          ],
+          [
+            -0.08688118074938174,
+            0.274911192683588,
+            -0.9575361594054193
+          ]
+        ],
+        "eigenvalues": [
+          10.042414224555323,
+          5.595957370163887,
+          1.1477900412672357
+        ]
+      },
+      "convex_hull_volume_m3": 198.8151456,
+      "surface_area_m2": 63.792287,
+      "point_count": 37325,
+      "normals": {
+        "dominant_normal": [
+          -0.09887724484774929,
+          0.8174924183047085,
+          -0.567388259012854
+        ],
+        "normal_variance": 0.645021,
+        "planarity": 0.7912,
+        "linearity": 0.2616,
+        "sphericity": 0.4589
+      },
+      "curvature": {
+        "mean_curvature": 0.080895,
+        "std_curvature": 0.061018,
+        "max_curvature": 0.288682,
+        "curvature_histogram": [
+          0.3685,
+          0.2705,
+          0.207,
+          0.117,
+          0.0325,
+          0.0045,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "shape_class": "irregular"
     },
     "occlusion": {
       "occluded_by": [
         1,
-        3
+        2,
+        3,
+        5,
+        7
       ],
-      "occlusion_type": "frontal",
-      "observed_volume_ratio": 0.554,
-      "ray_length_m": 2.5393
+      "occlusion_type": "compound",
+      "observed_volume_ratio": 0.5,
+      "ray_length_m": 5.9752,
+      "visibility_from_directions": {
+        "top": 0.948,
+        "bottom": 0.942,
+        "front": 0.956,
+        "back": 0.956,
+        "left": 0.906,
+        "right": 0.904
+      }
     },
     "accessibility": {
       "directional_accessibility": {
         "top": 1.0,
-        "front": 0.0,
-        "back": 0.672,
-        "left": 0.688,
-        "right": 0.0
+        "bottom": 1.0,
+        "front": 1.0,
+        "back": 1.0,
+        "left": 1.0,
+        "right": 1.0,
+        "top_front": 1.0,
+        "top_back": 1.0,
+        "top_left": 1.0,
+        "top_right": 1.0
+      },
+      "overall_accessibility": 1.0
+    },
+    "support": {
+      "supported_by": [],
+      "supports": [],
+      "height_above_ground": -3.294,
+      "is_grounded": true
+    },
+    "grasp_affordance": {
+      "graspable": false,
+      "best_grasp": {
+        "direction": [
+          0.0,
+          -1.0,
+          0.0
+        ],
+        "grip_axis": [
+          0.036154057629019125,
+          0.28603738837445203,
+          -0.9575361594054193
+        ],
+        "grip_width": 5.6135,
+        "type": "top_down",
+        "confidence": 0.1
+      },
+      "all_grasps": [
+        {
+          "direction": [
+            -0.9821725238619267,
+            -0.16669971146431647,
+            -0.08688118074938174
+          ],
+          "grip_axis": [
+            0.036154057629019125,
+            0.28603738837445203,
+            -0.9575361594054193
+          ],
+          "grip_width": 5.6135,
+          "type": "parallel_jaw",
+          "confidence": 0.0
+        },
+        {
+          "direction": [
+            0.036154057629019125,
+            0.28603738837445203,
+            -0.9575361594054193
+          ],
+          "grip_axis": [
+            -0.18447226752997503,
+            0.9436068135879673,
+            0.274911192683588
+          ],
+          "grip_width": 9.5399,
+          "type": "parallel_jaw",
+          "confidence": 0.0
+        },
+        {
+          "direction": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "grip_axis": [
+            0.036154057629019125,
+            0.28603738837445203,
+            -0.9575361594054193
+          ],
+          "grip_width": 5.6135,
+          "type": "top_down",
+          "confidence": 0.1
+        }
+      ],
+      "min_grip_dimension_m": 5.6135,
+      "max_dimension_m": 10.3516
+    }
+  },
+  "obj_1": {
+    "class_id": 42,
+    "label": "cup",
+    "pose": [
+      [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        1.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        1.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    ],
+    "geometry": {
+      "centroid_xyz": [
+        0.765658011700874,
+        0.6110480023775956,
+        -4.3856678915850065
+      ],
+      "aabb_extent_xyz": [
+        2.480999916791916,
+        1.79250006377697,
+        2.9662959575653076
+      ],
+      "aabb_min": [
+        -0.2759999930858612,
+        -0.16500000655651093,
+        -6.353195667266846
+      ],
+      "aabb_max": [
+        2.2049999237060547,
+        1.627500057220459,
+        -3.386899709701538
+      ],
+      "aabb_volume_m3": 13.19168916,
+      "obb": {
+        "center": [
+          0.7843278721439331,
+          0.7529880394426054,
+          -4.912228227550028
+        ],
+        "extent": [
+          3.2618322705826666,
+          2.39622907260609,
+          1.1407592653368415
+        ],
+        "volume": 8.91628543,
+        "axes": [
+          [
+            -0.16549651346399452,
+            -0.9804246046070554,
+            -0.1066700459939943
+          ],
+          [
+            -0.2710327032567259,
+            0.14921211380477944,
+            -0.9509348131492824
+          ],
+          [
+            0.9482363512313864,
+            -0.1284653251854696,
+            -0.2904212155273407
+          ]
+        ],
+        "eigenvalues": [
+          0.9221607486959389,
+          0.18784355047107051,
+          0.07600870812256336
+        ]
+      },
+      "convex_hull_volume_m3": 4.67014077,
+      "surface_area_m2": 6.917982,
+      "point_count": 31048,
+      "normals": {
+        "dominant_normal": [
+          0.0355067316602862,
+          -0.8072914435588652,
+          0.5890838625895709
+        ],
+        "normal_variance": 0.769638,
+        "planarity": 0.7235,
+        "linearity": 0.2292,
+        "sphericity": 0.6766
+      },
+      "curvature": {
+        "mean_curvature": 0.114665,
+        "std_curvature": 0.072518,
+        "max_curvature": 0.309068,
+        "curvature_histogram": [
+          0.251,
+          0.1995,
+          0.211,
+          0.199,
+          0.107,
+          0.032,
+          0.0005,
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "shape_class": "cylindrical"
+    },
+    "occlusion": {
+      "occluded_by": [
+        0,
+        2,
+        5
+      ],
+      "occlusion_type": "compound",
+      "observed_volume_ratio": 0.5,
+      "ray_length_m": 4.4937,
+      "visibility_from_directions": {
+        "top": 0.948,
+        "bottom": 0.946,
+        "front": 0.962,
+        "back": 0.922,
+        "left": 0.836,
+        "right": 0.812
       }
+    },
+    "accessibility": {
+      "directional_accessibility": {
+        "top": 1.0,
+        "bottom": 1.0,
+        "front": 1.0,
+        "back": 1.0,
+        "left": 1.0,
+        "right": 1.0,
+        "top_front": 1.0,
+        "top_back": 1.0,
+        "top_left": 1.0,
+        "top_right": 1.0
+      },
+      "overall_accessibility": 1.0
+    },
+    "support": {
+      "supported_by": [
+        0,
+        2
+      ],
+      "supports": [],
+      "height_above_ground": -0.165,
+      "is_grounded": true
+    },
+    "grasp_affordance": {
+      "graspable": false,
+      "best_grasp": {
+        "direction": [
+          0.0,
+          -1.0,
+          0.0
+        ],
+        "grip_axis": [
+          -0.1066700459939943,
+          -0.9509348131492824,
+          -0.2904212155273407
+        ],
+        "grip_width": 1.1408,
+        "type": "top_down",
+        "confidence": 0.1
+      },
+      "all_grasps": [
+        {
+          "direction": [
+            -0.16549651346399452,
+            -0.2710327032567259,
+            0.9482363512313864
+          ],
+          "grip_axis": [
+            -0.1066700459939943,
+            -0.9509348131492824,
+            -0.2904212155273407
+          ],
+          "grip_width": 1.1408,
+          "type": "parallel_jaw",
+          "confidence": 0.0
+        },
+        {
+          "direction": [
+            -0.1066700459939943,
+            -0.9509348131492824,
+            -0.2904212155273407
+          ],
+          "grip_axis": [
+            -0.9804246046070554,
+            0.14921211380477944,
+            -0.1284653251854696
+          ],
+          "grip_width": 2.3962,
+          "type": "parallel_jaw",
+          "confidence": 0.0
+        },
+        {
+          "direction": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "grip_axis": [
+            -0.1066700459939943,
+            -0.9509348131492824,
+            -0.2904212155273407
+          ],
+          "grip_width": 1.1408,
+          "type": "top_down",
+          "confidence": 0.1
+        }
+      ],
+      "min_grip_dimension_m": 1.1408,
+      "max_dimension_m": 3.2618
+    }
+  },
+  "obj_2": {
+    "class_id": 74,
+    "label": "book",
+    "pose": [
+      [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        1.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        1.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    ],
+    "geometry": {
+      "centroid_xyz": [
+        0.0448598351313668,
+        0.17586371714744642,
+        -4.226440312179456
+      ],
+      "aabb_extent_xyz": [
+        1.7760000824928284,
+        1.128000020980835,
+        1.736267328262329
+      ],
+      "aabb_min": [
+        -0.7110000252723694,
+        -0.4350000023841858,
+        -5.19389009475708
+      ],
+      "aabb_max": [
+        1.065000057220459,
+        0.6930000185966492,
+        -3.457622766494751
+      ],
+      "aabb_volume_m3": 3.47831318,
+      "obb": {
+        "center": [
+          0.23756999697388437,
+          0.4233674511620514,
+          -4.228357932614288
+        ],
+        "extent": [
+          1.9587594121448426,
+          1.7563185743039482,
+          0.8362762302594954
+        ],
+        "volume": 2.87696212,
+        "axes": [
+          [
+            -0.17686079748731093,
+            0.9821382336538265,
+            0.0642242034399355
+          ],
+          [
+            0.48048764130520394,
+            0.14310534531220248,
+            -0.8652470668520273
+          ],
+          [
+            -0.8589830527228777,
+            -0.1221693502414461,
+            -0.49721500882059966
+          ]
+        ],
+        "eigenvalues": [
+          0.3399294183588164,
+          0.19747433642932055,
+          0.016372385074509957
+        ]
+      },
+      "convex_hull_volume_m3": 1.08468121,
+      "surface_area_m2": 2.36631,
+      "point_count": 27328,
+      "normals": {
+        "dominant_normal": [
+          -0.061773775162144544,
+          -0.8925367956115053,
+          -0.44672370564115316
+        ],
+        "normal_variance": 0.680963,
+        "planarity": 0.7748,
+        "linearity": 0.5476,
+        "sphericity": 0.4221
+      },
+      "curvature": {
+        "mean_curvature": 0.035736,
+        "std_curvature": 0.04592,
+        "max_curvature": 0.2935,
+        "curvature_histogram": [
+          0.7515,
+          0.148,
+          0.0595,
+          0.0305,
+          0.009,
+          0.0015,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "shape_class": "cylindrical"
+    },
+    "occlusion": {
+      "occluded_by": [
+        0,
+        1,
+        5,
+        7
+      ],
+      "occlusion_type": "compound",
+      "observed_volume_ratio": 0.5,
+      "ray_length_m": 4.2303,
+      "visibility_from_directions": {
+        "top": 0.948,
+        "bottom": 0.976,
+        "front": 0.932,
+        "back": 0.93,
+        "left": 0.762,
+        "right": 0.756
+      }
+    },
+    "accessibility": {
+      "directional_accessibility": {
+        "top": 0.0,
+        "bottom": 1.0,
+        "front": 1.0,
+        "back": 0.477,
+        "left": 1.0,
+        "right": 1.0,
+        "top_front": 1.0,
+        "top_back": 0.0,
+        "top_left": 0.242,
+        "top_right": 1.0
+      },
+      "overall_accessibility": 0.672
+    },
+    "support": {
+      "supported_by": [
+        0
+      ],
+      "supports": [
+        1
+      ],
+      "height_above_ground": -0.435,
+      "is_grounded": true
+    },
+    "grasp_affordance": {
+      "graspable": false,
+      "best_grasp": {
+        "direction": [
+          0.0,
+          -1.0,
+          0.0
+        ],
+        "grip_axis": [
+          0.0642242034399355,
+          -0.8652470668520273,
+          -0.49721500882059966
+        ],
+        "grip_width": 0.8363,
+        "type": "top_down",
+        "confidence": 0.1
+      },
+      "all_grasps": [
+        {
+          "direction": [
+            -0.17686079748731093,
+            0.48048764130520394,
+            -0.8589830527228777
+          ],
+          "grip_axis": [
+            0.0642242034399355,
+            -0.8652470668520273,
+            -0.49721500882059966
+          ],
+          "grip_width": 0.8363,
+          "type": "parallel_jaw",
+          "confidence": 0.0
+        },
+        {
+          "direction": [
+            0.0642242034399355,
+            -0.8652470668520273,
+            -0.49721500882059966
+          ],
+          "grip_axis": [
+            0.9821382336538265,
+            0.14310534531220248,
+            -0.1221693502414461
+          ],
+          "grip_width": 1.7563,
+          "type": "parallel_jaw",
+          "confidence": 0.0
+        },
+        {
+          "direction": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "grip_axis": [
+            0.0642242034399355,
+            -0.8652470668520273,
+            -0.49721500882059966
+          ],
+          "grip_width": 0.8363,
+          "type": "top_down",
+          "confidence": 0.1
+        }
+      ],
+      "min_grip_dimension_m": 0.8363,
+      "max_dimension_m": 1.9588
     }
   },
   "obj_3": {
     "class_id": 40,
+    "label": "bottle",
+    "pose": [
+      [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        1.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        1.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    ],
     "geometry": {
       "centroid_xyz": [
-        1.1631721262244377,
-        1.0376868045370145,
-        1.5754745668119834
+        -1.1256568723007434,
+        1.1373835898858229,
+        -4.2429019569341095
       ],
-      "bbox_extent_xyz": [
-        0.1167603716297001,
-        0.18479627371599994,
-        0.25371605863399993
+      "aabb_extent_xyz": [
+        1.9058716595172882,
+        3.9502386152744293,
+        3.382244110107422
       ],
-      "bbox_volume_m3": 0.005474,
-      "obb_volume_m3": 0.003928,
-      "point_count": 169449
+      "aabb_min": [
+        -2.3528716564178467,
+        -0.2978178560733795,
+        -6.145017623901367
+      ],
+      "aabb_max": [
+        -0.44699999690055847,
+        3.65242075920105,
+        -2.7627735137939453
+      ],
+      "aabb_volume_m3": 25.46372476,
+      "obb": {
+        "center": [
+          -1.106710547303146,
+          1.7022532316222658,
+          -4.324428158757599
+        ],
+        "extent": [
+          3.144329982338652,
+          3.2392351375480897,
+          1.418025674011604
+        ],
+        "volume": 14.44290936,
+        "axes": [
+          [
+            -0.33498546364759973,
+            -0.06564485075126307,
+            -0.9399337703873859
+          ],
+          [
+            0.39798606249815693,
+            -0.9140694547706356,
+            -0.07800080712740487
+          ],
+          [
+            -0.8540443976761489,
+            -0.40020967682598285,
+            0.33232571578622444
+          ]
+        ],
+        "eigenvalues": [
+          1.1947251361251652,
+          0.6641265822017005,
+          0.04350747671673232
+        ]
+      },
+      "convex_hull_volume_m3": 6.1074742,
+      "surface_area_m2": 6.062684,
+      "point_count": 30583,
+      "normals": {
+        "dominant_normal": [
+          0.11009937016128718,
+          -0.5636008506612189,
+          0.8186771096250574
+        ],
+        "normal_variance": 0.834562,
+        "planarity": 0.75,
+        "linearity": 0.3706,
+        "sphericity": 0.5431
+      },
+      "curvature": {
+        "mean_curvature": 0.102609,
+        "std_curvature": 0.067712,
+        "max_curvature": 0.29569,
+        "curvature_histogram": [
+          0.294,
+          0.225,
+          0.22,
+          0.166,
+          0.0755,
+          0.0195,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "shape_class": "cylindrical"
     },
     "occlusion": {
-      "occluded_by": [],
-      "occlusion_type": "none",
-      "observed_volume_ratio": 0.509,
-      "ray_length_m": 2.2163
+      "occluded_by": [
+        0,
+        1,
+        2,
+        7
+      ],
+      "occlusion_type": "compound",
+      "observed_volume_ratio": 0.5,
+      "ray_length_m": 4.5346,
+      "visibility_from_directions": {
+        "top": 0.872,
+        "bottom": 0.764,
+        "front": 0.91,
+        "back": 0.802,
+        "left": 0.738,
+        "right": 0.796
+      }
     },
     "accessibility": {
       "directional_accessibility": {
         "top": 1.0,
+        "bottom": 1.0,
         "front": 1.0,
         "back": 1.0,
         "left": 1.0,
-        "right": 1.0
-      }
-    }
-  },
-  "obj_4": {
-    "class_id": 57,
-    "geometry": {},
-    "occlusion": {
-      "occluded_by": [],
-      "occlusion_type": "none",
-      "observed_volume_ratio": 0.0,
-      "ray_length_m": NaN
+        "right": 1.0,
+        "top_front": 1.0,
+        "top_back": 1.0,
+        "top_left": 1.0,
+        "top_right": 1.0
+      },
+      "overall_accessibility": 1.0
     },
-    "accessibility": {
-      "directional_accessibility": {
-        "top": 1.0,
-        "front": 1.0,
-        "back": 1.0,
-        "left": 1.0,
-        "right": 1.0
-      }
+    "support": {
+      "supported_by": [
+        0,
+        7
+      ],
+      "supports": [],
+      "height_above_ground": -0.2978,
+      "is_grounded": true
+    },
+    "grasp_affordance": {
+      "graspable": false,
+      "best_grasp": {
+        "direction": [
+          0.0,
+          -1.0,
+          0.0
+        ],
+        "grip_axis": [
+          -0.9399337703873859,
+          -0.07800080712740487,
+          0.33232571578622444
+        ],
+        "grip_width": 1.418,
+        "type": "top_down",
+        "confidence": 0.1
+      },
+      "all_grasps": [
+        {
+          "direction": [
+            -0.06564485075126307,
+            -0.9140694547706356,
+            -0.40020967682598285
+          ],
+          "grip_axis": [
+            -0.9399337703873859,
+            -0.07800080712740487,
+            0.33232571578622444
+          ],
+          "grip_width": 1.418,
+          "type": "parallel_jaw",
+          "confidence": 0.0
+        },
+        {
+          "direction": [
+            -0.9399337703873859,
+            -0.07800080712740487,
+            0.33232571578622444
+          ],
+          "grip_axis": [
+            -0.33498546364759973,
+            0.39798606249815693,
+            -0.8540443976761489
+          ],
+          "grip_width": 3.1443,
+          "type": "parallel_jaw",
+          "confidence": 0.0
+        },
+        {
+          "direction": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "grip_axis": [
+            -0.9399337703873859,
+            -0.07800080712740487,
+            0.33232571578622444
+          ],
+          "grip_width": 1.418,
+          "type": "top_down",
+          "confidence": 0.1
+        }
+      ],
+      "min_grip_dimension_m": 1.418,
+      "max_dimension_m": 3.2392
     }
   },
   "obj_5": {
-    "class_id": 57,
-    "geometry": {},
+    "class_id": 1,
+    "label": "person",
+    "pose": [
+      [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        1.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        1.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    ],
+    "geometry": {
+      "centroid_xyz": [
+        2.1267323386018533,
+        -0.0944558612985013,
+        -5.05026839831785
+      ],
+      "aabb_extent_xyz": [
+        4.058999985456467,
+        5.180454254150391,
+        5.408851385116577
+      ],
+      "aabb_min": [
+        0.4740000069141388,
+        -3.163407564163208,
+        -8.074468612670898
+      ],
+      "aabb_max": [
+        4.5329999923706055,
+        2.0170466899871826,
+        -2.6656172275543213
+      ],
+      "aabb_volume_m3": 113.73442639,
+      "obb": {
+        "center": [
+          2.3094949803033846,
+          -0.5838681109587904,
+          -5.8220585010406785
+        ],
+        "extent": [
+          6.474189040850751,
+          4.7768748929175775,
+          2.147660621461215
+        ],
+        "volume": 66.41939229,
+        "axes": [
+          [
+            -0.5374844263193133,
+            0.02220861721778704,
+            0.8429811793779692
+          ],
+          [
+            0.3023959943428256,
+            -0.9280923596004681,
+            0.21725845128935495
+          ],
+          [
+            0.7871894016496996,
+            0.37168716600456997,
+            0.49211939258464366
+          ]
+        ],
+        "eigenvalues": [
+          3.8117804093893177,
+          0.9001258800079027,
+          0.11891845710622659
+        ]
+      },
+      "convex_hull_volume_m3": 19.84002256,
+      "surface_area_m2": 10.118574,
+      "point_count": 34281,
+      "normals": {
+        "dominant_normal": [
+          -0.07931700698761386,
+          -0.9957793100527821,
+          -0.04617767938443729
+        ],
+        "normal_variance": 0.681371,
+        "planarity": 0.7466,
+        "linearity": 0.1471,
+        "sphericity": 0.6288
+      },
+      "curvature": {
+        "mean_curvature": 0.10482,
+        "std_curvature": 0.066981,
+        "max_curvature": 0.298555,
+        "curvature_histogram": [
+          0.27,
+          0.231,
+          0.225,
+          0.1735,
+          0.086,
+          0.0145,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "shape_class": "cylindrical"
+    },
     "occlusion": {
-      "occluded_by": [],
-      "occlusion_type": "none",
-      "observed_volume_ratio": 0.0,
-      "ray_length_m": NaN
+      "occluded_by": [
+        0,
+        1,
+        2,
+        3,
+        7
+      ],
+      "occlusion_type": "compound",
+      "observed_volume_ratio": 0.5,
+      "ray_length_m": 5.4806,
+      "visibility_from_directions": {
+        "top": 0.938,
+        "bottom": 0.912,
+        "front": 0.888,
+        "back": 0.974,
+        "left": 0.856,
+        "right": 0.884
+      }
     },
     "accessibility": {
       "directional_accessibility": {
         "top": 1.0,
+        "bottom": 1.0,
         "front": 1.0,
         "back": 1.0,
         "left": 1.0,
-        "right": 1.0
-      }
-    }
-  },
-  "obj_6": {
-    "class_id": 44,
-    "geometry": {},
-    "occlusion": {
-      "occluded_by": [],
-      "occlusion_type": "none",
-      "observed_volume_ratio": 0.0,
-      "ray_length_m": NaN
+        "right": 1.0,
+        "top_front": 1.0,
+        "top_back": 1.0,
+        "top_left": 1.0,
+        "top_right": 1.0
+      },
+      "overall_accessibility": 1.0
     },
-    "accessibility": {
-      "directional_accessibility": {
-        "top": 1.0,
-        "front": 1.0,
-        "back": 1.0,
-        "left": 1.0,
-        "right": 1.0
-      }
+    "support": {
+      "supported_by": [],
+      "supports": [
+        0
+      ],
+      "height_above_ground": -3.1634,
+      "is_grounded": true
+    },
+    "grasp_affordance": {
+      "graspable": false,
+      "best_grasp": {
+        "direction": [
+          0.0,
+          -1.0,
+          0.0
+        ],
+        "grip_axis": [
+          0.8429811793779692,
+          0.21725845128935495,
+          0.49211939258464366
+        ],
+        "grip_width": 2.1477,
+        "type": "top_down",
+        "confidence": 0.1
+      },
+      "all_grasps": [
+        {
+          "direction": [
+            -0.5374844263193133,
+            0.3023959943428256,
+            0.7871894016496996
+          ],
+          "grip_axis": [
+            0.8429811793779692,
+            0.21725845128935495,
+            0.49211939258464366
+          ],
+          "grip_width": 2.1477,
+          "type": "parallel_jaw",
+          "confidence": 0.0
+        },
+        {
+          "direction": [
+            0.8429811793779692,
+            0.21725845128935495,
+            0.49211939258464366
+          ],
+          "grip_axis": [
+            0.02220861721778704,
+            -0.9280923596004681,
+            0.37168716600456997
+          ],
+          "grip_width": 4.7769,
+          "type": "parallel_jaw",
+          "confidence": 0.0
+        },
+        {
+          "direction": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "grip_axis": [
+            0.8429811793779692,
+            0.21725845128935495,
+            0.49211939258464366
+          ],
+          "grip_width": 2.1477,
+          "type": "top_down",
+          "confidence": 0.1
+        }
+      ],
+      "min_grip_dimension_m": 2.1477,
+      "max_dimension_m": 6.4742
     }
   },
   "obj_7": {
-    "class_id": 44,
-    "geometry": {},
-    "occlusion": {
-      "occluded_by": [],
-      "occlusion_type": "none",
-      "observed_volume_ratio": 0.0,
-      "ray_length_m": NaN
-    },
-    "accessibility": {
-      "directional_accessibility": {
-        "top": 1.0,
-        "front": 1.0,
-        "back": 1.0,
-        "left": 1.0,
-        "right": 1.0
-      }
-    }
-  },
-  "obj_8": {
-    "class_id": 44,
+    "class_id": 1,
+    "label": "person",
+    "pose": [
+      [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        1.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        1.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    ],
     "geometry": {
       "centroid_xyz": [
-        1.7506201125419227,
-        0.9089486870995255,
-        2.0708184345874785
+        -1.2044194228668967,
+        0.422464804264414,
+        -3.585961184557759
       ],
-      "bbox_extent_xyz": [
-        0.006618638444519931,
-        0.009984576933599887,
-        0.025685824093999887
+      "aabb_extent_xyz": [
+        4.397999823093414,
+        4.13700008392334,
+        4.446366548538208
       ],
-      "bbox_volume_m3": 2e-06,
-      "obb_volume_m3": 0.0,
-      "point_count": 96
+      "aabb_min": [
+        -4.7129998207092285,
+        -1.6710000038146973,
+        -6.981998443603516
+      ],
+      "aabb_max": [
+        -0.3149999976158142,
+        2.4660000801086426,
+        -2.5356318950653076
+      ],
+      "aabb_volume_m3": 80.89953016,
+      "obb": {
+        "center": [
+          -2.3854314450600915,
+          0.3455059267781916,
+          -5.429059966908415
+        ],
+        "extent": [
+          6.253515472137482,
+          3.671738838467446,
+          1.5925253473666783
+        ],
+        "volume": 36.56641346,
+        "axes": [
+          [
+            -0.5705438417201705,
+            0.08708711509433774,
+            -0.8166367362908277
+          ],
+          [
+            -0.3419826443225442,
+            -0.9292444516236602,
+            0.13983068371714313
+          ],
+          [
+            -0.7466777053437108,
+            0.3590551260060061,
+            0.5599569812328996
+          ]
+        ],
+        "eigenvalues": [
+          1.3901888071793882,
+          0.1999423269641203,
+          0.06308274494837128
+        ]
+      },
+      "convex_hull_volume_m3": 11.21757085,
+      "surface_area_m2": 7.157402,
+      "point_count": 35352,
+      "normals": {
+        "dominant_normal": [
+          -0.4145004687066535,
+          0.8115840192192179,
+          0.4117289656921721
+        ],
+        "normal_variance": 0.693547,
+        "planarity": 0.7172,
+        "linearity": 0.181,
+        "sphericity": 0.7173
+      },
+      "curvature": {
+        "mean_curvature": 0.138763,
+        "std_curvature": 0.070206,
+        "max_curvature": 0.315235,
+        "curvature_histogram": [
+          0.144,
+          0.1455,
+          0.2425,
+          0.2535,
+          0.172,
+          0.042,
+          0.0005,
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "shape_class": "convex"
     },
     "occlusion": {
-      "occluded_by": [],
-      "occlusion_type": "none",
+      "occluded_by": [
+        0,
+        1,
+        2,
+        3,
+        5
+      ],
+      "occlusion_type": "compound",
       "observed_volume_ratio": 0.5,
-      "ray_length_m": 2.8599
+      "ray_length_m": 3.8063,
+      "visibility_from_directions": {
+        "top": 0.81,
+        "bottom": 0.9,
+        "front": 0.792,
+        "back": 0.934,
+        "left": 0.846,
+        "right": 0.816
+      }
     },
     "accessibility": {
       "directional_accessibility": {
-        "top": 1.0,
-        "front": 1.0,
-        "back": 1.0,
-        "left": 1.0,
-        "right": 1.0
-      }
+        "top": 0.0,
+        "bottom": 0.0,
+        "front": 0.0,
+        "back": 0.0,
+        "left": 0.0,
+        "right": 0.0,
+        "top_front": 0.0,
+        "top_back": 0.156,
+        "top_left": 0.0,
+        "top_right": 0.0
+      },
+      "overall_accessibility": 0.016
+    },
+    "support": {
+      "supported_by": [
+        0
+      ],
+      "supports": [],
+      "height_above_ground": -1.671,
+      "is_grounded": true
+    },
+    "grasp_affordance": {
+      "graspable": false,
+      "best_grasp": {
+        "direction": [
+          0.0,
+          -1.0,
+          0.0
+        ],
+        "grip_axis": [
+          -0.8166367362908277,
+          0.13983068371714313,
+          0.5599569812328996
+        ],
+        "grip_width": 1.5925,
+        "type": "top_down",
+        "confidence": 0.1
+      },
+      "all_grasps": [
+        {
+          "direction": [
+            -0.5705438417201705,
+            -0.3419826443225442,
+            -0.7466777053437108
+          ],
+          "grip_axis": [
+            -0.8166367362908277,
+            0.13983068371714313,
+            0.5599569812328996
+          ],
+          "grip_width": 1.5925,
+          "type": "parallel_jaw",
+          "confidence": 0.0
+        },
+        {
+          "direction": [
+            -0.8166367362908277,
+            0.13983068371714313,
+            0.5599569812328996
+          ],
+          "grip_axis": [
+            0.08708711509433774,
+            -0.9292444516236602,
+            0.3590551260060061
+          ],
+          "grip_width": 3.6717,
+          "type": "parallel_jaw",
+          "confidence": 0.0
+        },
+        {
+          "direction": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "grip_axis": [
+            -0.8166367362908277,
+            0.13983068371714313,
+            0.5599569812328996
+          ],
+          "grip_width": 1.5925,
+          "type": "top_down",
+          "confidence": 0.1
+        }
+      ],
+      "min_grip_dimension_m": 1.5925,
+      "max_dimension_m": 6.2535
     }
   },
-  "obj_9": {
-    "class_id": 44,
-    "geometry": {},
-    "occlusion": {
-      "occluded_by": [],
-      "occlusion_type": "none",
-      "observed_volume_ratio": 0.0,
-      "ray_length_m": NaN
-    },
-    "accessibility": {
-      "directional_accessibility": {
-        "top": 1.0,
-        "front": 1.0,
-        "back": 1.0,
-        "left": 1.0,
-        "right": 1.0
+  "_pose_graph": {
+    "nodes": [
+      {
+        "id": "obj_0",
+        "type": "object",
+        "pose": [
+          [
+            1.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            1.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            1.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "position": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "id": "obj_1",
+        "type": "object",
+        "pose": [
+          [
+            1.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            1.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            1.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "position": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "id": "obj_2",
+        "type": "object",
+        "pose": [
+          [
+            1.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            1.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            1.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "position": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "id": "obj_3",
+        "type": "object",
+        "pose": [
+          [
+            1.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            1.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            1.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "position": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "id": "obj_5",
+        "type": "object",
+        "pose": [
+          [
+            1.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            1.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            1.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "position": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "id": "obj_7",
+        "type": "object",
+        "pose": [
+          [
+            1.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            1.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            1.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "position": [
+          0.0,
+          0.0,
+          0.0
+        ]
       }
-    }
+    ],
+    "edges": [
+      {
+        "from": "obj_0",
+        "to": "obj_1",
+        "type": "contact",
+        "distance": 2.2032,
+        "min_distance": 0.0061,
+        "mean_distance": 3.0955,
+        "relative_pose": [
+          [
+            1.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            1.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            1.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "information_weight": 4.5389
+      },
+      {
+        "from": "obj_0",
+        "to": "obj_2",
+        "type": "contact",
+        "distance": 1.8679,
+        "min_distance": 0.0038,
+        "mean_distance": 3.379,
+        "relative_pose": [
+          [
+            1.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            1.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            1.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "information_weight": 5.3537
+      },
+      {
+        "from": "obj_0",
+        "to": "obj_3",
+        "type": "contact",
+        "distance": 2.0386,
+        "min_distance": 0.0028,
+        "mean_distance": 2.8434,
+        "relative_pose": [
+          [
+            1.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            1.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            1.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "information_weight": 4.9053
+      },
+      {
+        "from": "obj_0",
+        "to": "obj_5",
+        "type": "contact",
+        "distance": 2.9746,
+        "min_distance": 0.0059,
+        "mean_distance": 2.9808,
+        "relative_pose": [
+          [
+            1.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            1.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            1.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "information_weight": 3.3618
+      },
+      {
+        "from": "obj_0",
+        "to": "obj_7",
+        "type": "contact",
+        "distance": 2.4232,
+        "min_distance": 0.0039,
+        "mean_distance": 2.3298,
+        "relative_pose": [
+          [
+            1.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            1.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            1.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "information_weight": 4.1267
+      },
+      {
+        "from": "obj_1",
+        "to": "obj_2",
+        "type": "contact",
+        "distance": 0.8569,
+        "min_distance": 0.0026,
+        "mean_distance": 0.4816,
+        "relative_pose": [
+          [
+            1.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            1.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            1.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "information_weight": 11.6699
+      },
+      {
+        "from": "obj_1",
+        "to": "obj_3",
+        "type": "spatial",
+        "distance": 1.9684,
+        "min_distance": 0.5583,
+        "mean_distance": 1.4833,
+        "relative_pose": [
+          [
+            1.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            1.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            1.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "information_weight": 0.508
+      },
+      {
+        "from": "obj_1",
+        "to": "obj_5",
+        "type": "contact",
+        "distance": 1.6709,
+        "min_distance": 0.0047,
+        "mean_distance": 0.2682,
+        "relative_pose": [
+          [
+            1.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            1.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            1.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "information_weight": 5.9847
+      },
+      {
+        "from": "obj_1",
+        "to": "obj_7",
+        "type": "spatial",
+        "distance": 2.1345,
+        "min_distance": 0.3486,
+        "mean_distance": 1.6057,
+        "relative_pose": [
+          [
+            1.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            1.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            1.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "information_weight": 0.4685
+      },
+      {
+        "from": "obj_2",
+        "to": "obj_3",
+        "type": "spatial",
+        "distance": 1.5149,
+        "min_distance": 0.1096,
+        "mean_distance": 0.8038,
+        "relative_pose": [
+          [
+            1.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            1.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            1.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "information_weight": 0.6601
+      },
+      {
+        "from": "obj_2",
+        "to": "obj_5",
+        "type": "proximity",
+        "distance": 2.2552,
+        "min_distance": 0.0234,
+        "mean_distance": 0.673,
+        "relative_pose": [
+          [
+            1.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            1.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            1.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "information_weight": 2.2171
+      },
+      {
+        "from": "obj_2",
+        "to": "obj_7",
+        "type": "contact",
+        "distance": 1.4254,
+        "min_distance": 0.0082,
+        "mean_distance": 0.7594,
+        "relative_pose": [
+          [
+            1.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            1.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            1.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "information_weight": 7.0156
+      },
+      {
+        "from": "obj_3",
+        "to": "obj_5",
+        "type": "spatial",
+        "distance": 3.5703,
+        "min_distance": 1.1077,
+        "mean_distance": 1.9467,
+        "relative_pose": [
+          [
+            1.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            1.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            1.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "information_weight": 0.2801
+      },
+      {
+        "from": "obj_3",
+        "to": "obj_7",
+        "type": "contact",
+        "distance": 0.9741,
+        "min_distance": 0.0033,
+        "mean_distance": 0.2226,
+        "relative_pose": [
+          [
+            1.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            1.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            1.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "information_weight": 10.2658
+      },
+      {
+        "from": "obj_5",
+        "to": "obj_7",
+        "type": "spatial",
+        "distance": 3.6753,
+        "min_distance": 0.9983,
+        "mean_distance": 3.1616,
+        "relative_pose": [
+          [
+            1.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            1.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            1.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "information_weight": 0.2721
+      }
+    ],
+    "optimized": true
   },
-  "obj_10": {
-    "class_id": 44,
-    "geometry": {},
-    "occlusion": {
-      "occluded_by": [],
-      "occlusion_type": "none",
-      "observed_volume_ratio": 0.0,
-      "ray_length_m": NaN
-    },
-    "accessibility": {
-      "directional_accessibility": {
-        "top": 1.0,
-        "front": 1.0,
-        "back": 1.0,
-        "left": 1.0,
-        "right": 1.0
-      }
-    }
-  },
-  "obj_11": {
-    "class_id": 44,
-    "geometry": {},
-    "occlusion": {
-      "occluded_by": [],
-      "occlusion_type": "none",
-      "observed_volume_ratio": 0.0,
-      "ray_length_m": NaN
-    },
-    "accessibility": {
-      "directional_accessibility": {
-        "top": 1.0,
-        "front": 1.0,
-        "back": 1.0,
-        "left": 1.0,
-        "right": 1.0
-      }
-    }
-  },
-  "obj_12": {
-    "class_id": 72,
-    "geometry": {},
-    "occlusion": {
-      "occluded_by": [],
-      "occlusion_type": "none",
-      "observed_volume_ratio": 0.0,
-      "ray_length_m": NaN
-    },
-    "accessibility": {
-      "directional_accessibility": {
-        "top": 1.0,
-        "front": 1.0,
-        "back": 1.0,
-        "left": 1.0,
-        "right": 1.0
-      }
-    }
-  },
-  "obj_13": {
-    "class_id": 44,
-    "geometry": {},
-    "occlusion": {
-      "occluded_by": [],
-      "occlusion_type": "none",
-      "observed_volume_ratio": 0.0,
-      "ray_length_m": NaN
-    },
-    "accessibility": {
-      "directional_accessibility": {
-        "top": 1.0,
-        "front": 1.0,
-        "back": 1.0,
-        "left": 1.0,
-        "right": 1.0
-      }
-    }
-  },
-  "obj_14": {
-    "class_id": 44,
-    "geometry": {},
-    "occlusion": {
-      "occluded_by": [],
-      "occlusion_type": "none",
-      "observed_volume_ratio": 0.0,
-      "ray_length_m": NaN
-    },
-    "accessibility": {
-      "directional_accessibility": {
-        "top": 1.0,
-        "front": 1.0,
-        "back": 1.0,
-        "left": 1.0,
-        "right": 1.0
-      }
-    }
-  },
-  "obj_15": {
-    "class_id": 44,
-    "geometry": {},
-    "occlusion": {
-      "occluded_by": [],
-      "occlusion_type": "none",
-      "observed_volume_ratio": 0.0,
-      "ray_length_m": NaN
-    },
-    "accessibility": {
-      "directional_accessibility": {
-        "top": 1.0,
-        "front": 1.0,
-        "back": 1.0,
-        "left": 1.0,
-        "right": 1.0
-      }
-    }
-  },
-  "obj_16": {
-    "class_id": 44,
-    "geometry": {},
-    "occlusion": {
-      "occluded_by": [],
-      "occlusion_type": "none",
-      "observed_volume_ratio": 0.0,
-      "ray_length_m": NaN
-    },
-    "accessibility": {
-      "directional_accessibility": {
-        "top": 1.0,
-        "front": 1.0,
-        "back": 1.0,
-        "left": 1.0,
-        "right": 1.0
-      }
-    }
-  },
-  "obj_17": {
-    "class_id": 57,
-    "geometry": {},
-    "occlusion": {
-      "occluded_by": [],
-      "occlusion_type": "none",
-      "observed_volume_ratio": 0.0,
-      "ray_length_m": NaN
-    },
-    "accessibility": {
-      "directional_accessibility": {
-        "top": 1.0,
-        "front": 1.0,
-        "back": 1.0,
-        "left": 1.0,
-        "right": 1.0
-      }
-    }
-  },
-  "obj_18": {
-    "class_id": 44,
-    "geometry": {},
-    "occlusion": {
-      "occluded_by": [],
-      "occlusion_type": "none",
-      "observed_volume_ratio": 0.0,
-      "ray_length_m": NaN
-    },
-    "accessibility": {
-      "directional_accessibility": {
-        "top": 1.0,
-        "front": 1.0,
-        "back": 1.0,
-        "left": 1.0,
-        "right": 1.0
-      }
-    }
-  },
-  "obj_19": {
-    "class_id": 44,
-    "geometry": {},
-    "occlusion": {
-      "occluded_by": [],
-      "occlusion_type": "none",
-      "observed_volume_ratio": 0.0,
-      "ray_length_m": NaN
-    },
-    "accessibility": {
-      "directional_accessibility": {
-        "top": 1.0,
-        "front": 1.0,
-        "back": 1.0,
-        "left": 1.0,
-        "right": 1.0
-      }
-    }
-  },
-  "obj_20": {
-    "class_id": 57,
-    "geometry": {},
-    "occlusion": {
-      "occluded_by": [],
-      "occlusion_type": "none",
-      "observed_volume_ratio": 0.0,
-      "ray_length_m": NaN
-    },
-    "accessibility": {
-      "directional_accessibility": {
-        "top": 1.0,
-        "front": 1.0,
-        "back": 1.0,
-        "left": 1.0,
-        "right": 1.0
-      }
-    }
+  "_scene_summary": {
+    "total_objects": 6,
+    "objects_with_geometry": 6,
+    "graspable_objects": 0,
+    "pose_graph_edges": 15
   }
 }
